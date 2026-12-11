@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HAKORIMANA AI - Level 31 Shared Online Classrooms</title>
+<title>HAKORIMANA AI - Level 32 Global Online Lessons Catalogue</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#1e293b}
@@ -133,6 +133,45 @@ footer{text-align:center;padding:20px;color:#64748b}
   .certificate-actions {
     display: none;
   }
+}#onlineLessonsPanel{
+  margin-top:20px;
+}
+
+#onlineLessonsPanel input,
+#onlineLessonsPanel select{
+  width:100%;
+  padding:12px;
+  margin:7px 0;
+  border:1px solid #cbd5e1;
+  border-radius:8px;
+  font-size:15px;
+}
+
+.online-resource-card{
+  background:white;
+  border:1px solid #dbe3ee;
+  border-radius:10px;
+  padding:15px;
+  margin:12px 0;
+}
+
+.online-resource-card h3{
+  margin-top:0;
+  color:#123b70;
+}
+
+.online-resource-card a{
+  display:inline-block;
+  margin-top:8px;
+  padding:10px 15px;
+  background:#123b70;
+  color:white;
+  text-decoration:none;
+  border-radius:7px;
+}
+
+.online-resource-card a:hover{
+  background:#1d5ca5;
 }</style>
 </head>
 <body>
@@ -227,7 +266,7 @@ footer{text-align:center;padding:20px;color:#64748b}
 
 
 <div class="panel" id="sharedClassroomPanel">
- <h2>🏫 Level 31 — Shared Online Classrooms</h2>
+ <h2>🏫 Level 32 — Shared Online Classrooms</h2>
  <p>Teachers can create a class and share its joining code. Students can join using the code. Class assignments and submissions are shared between enrolled accounts.</p>
  <div id="teacherClassroomTools" class="badge hidden">
   <h3>Create a classroom</h3>
@@ -259,7 +298,7 @@ footer{text-align:center;padding:20px;color:#64748b}
   <button id="submitSharedWorkBtn">Submit Work</button>
  </div>
  <div id="sharedTeacherReviews" class="hidden"><h3>Student submissions and reviews</h3><div id="sharedSubmissionsList">No submissions loaded.</div></div>
- <p class="small-note">Joining codes should only be shared with intended learners. Do not share passwords. Classroom data is available only to the teacher and enrolled members under the Level 31 Firestore rules.</p>
+ <p class="small-note">Joining codes should only be shared with intended learners. Do not share passwords. Classroom data is available only to the teacher and enrolled members under the Level 32 Firestore rules.</p>
 </div>
 
 <div class="panel" id="teacherAssignmentsPanel">
@@ -328,6 +367,10 @@ footer{text-align:center;padding:20px;color:#64748b}
     <button type="button" class="lesson-shortcut" id="globalLibraryShortcut" aria-label="Open global learning library">
       <span class="lesson-shortcut-icon" aria-hidden="true">🌍</span>
       <span>GLOBAL LIBRARY<small>Explore trusted online learning sites</small></span>
+    </button>
+    <button type="button" class="lesson-shortcut" id="onlineLessonsShortcut" aria-label="Open online lessons catalogue">
+      <span class="lesson-shortcut-icon" aria-hidden="true">🎓</span>
+      <span>ONLINE LESSONS<small>Search lessons from around the world</small></span>
     </button>
   </div>
 </div>
@@ -438,6 +481,66 @@ footer{text-align:center;padding:20px;color:#64748b}
   <article class="stat-card resource-card" data-category="Skills Science"><h3>freeCodeCamp</h3><p>Learn programming and web development through guided activities.</p><a href="https://www.freecodecamp.org/" target="_blank" rel="noopener noreferrer">Visit freeCodeCamp ↗</a></article>
 </div>
 <p class="small-note">HAKORIMANA AI links to these independent websites; it does not own their content. Some services may require an account, and course availability or fees can vary. Ask a teacher or parent for help choosing age-appropriate courses.</p>
+</section><!-- LEVEL 32: GLOBAL ONLINE LESSONS CATALOGUE -->
+<section class="panel" id="onlineLessonsPanel">
+  <h2>🌍 Level 32 – Global Online Lessons Catalogue</h2>
+
+  <p>
+    Explore educational courses and learning resources from Rwanda
+    and around the world.
+  </p>
+
+  <input
+    type="search"
+    id="onlineLessonSearch"
+    placeholder="Search courses, subjects or platforms..."
+  >
+
+  <select id="onlineLessonLevel">
+    <option value="All">All Education Levels</option>
+    <option value="Nursery / Early Childhood">Nursery</option>
+    <option value="Primary (P1–P6)">Primary (P1–P6)</option>
+    <option value="Lower Secondary (S1–S3)">Lower Secondary (S1–S3)</option>
+    <option value="Upper Secondary (S4–S6)">Upper Secondary (S4–S6)</option>
+    <option value="TVET / Vocational">TVET / Vocational</option>
+    <option value="Higher Education">Higher Education</option>
+    <option value="Adult and Continuing Education">Adult Education</option>
+    <option value="All Levels">All Levels</option>
+  </select>
+
+  <select id="onlineLessonSubject">
+    <option value="All">All Subjects</option>
+    <option>Mathematics</option>
+    <option>Science</option>
+    <option>Biology</option>
+    <option>Physics</option>
+    <option>Chemistry</option>
+    <option>English</option>
+    <option>ICT</option>
+    <option>Geography</option>
+    <option>History</option>
+    <option>Computer Programming</option>
+    <option>General</option>
+  </select>
+
+  <select id="onlineLessonType">
+    <option value="All">All Resource Types</option>
+    <option value="Lessons">Lessons</option>
+    <option value="Courses">Courses</option>
+    <option value="Videos">Videos</option>
+    <option value="Simulations">Simulations</option>
+    <option value="Books">Books</option>
+  </select>
+
+  <p id="onlineLessonCount">Loading learning resources...</p>
+
+  <div id="onlineLessonList" class="lesson-list"></div>
+
+  <p class="small-note">
+    These resources are provided by independent external platforms.
+    Some may require registration or payment. Check course age
+    requirements and choose suitable resources.
+  </p>
 </section>
 
 <div class="panel">
@@ -467,7 +570,7 @@ footer{text-align:center;padding:20px;color:#64748b}
 </section>
 </main>
 
-<footer>HAKORIMANA AI — Rwanda Learning Hub • Level 31</footer>
+<footer>HAKORIMANA AI — Rwanda Learning Hub • Level 32</footer>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -810,28 +913,38 @@ $("saveTeacherPlanBtn").addEventListener("click",async()=>{
  }catch(error){showMessage("Could not save teaching plan: "+error.message,true);}
 });
 
-// Filter the external learning resources by category.
-$("resourceFilter").addEventListener("change",()=>{
- const chosen=$("resourceFilter").value;
- document.querySelectorAll(".resource-card").forEach(card=>{
-  const categories=(card.dataset.category||"").split(" ");
-  card.style.display=(chosen==="All"||categories.includes(chosen))?"block":"none";
- });
-});
+// SAFE RESOURCE FILTER
+const resourceFilter = $("resourceFilter");
 
-// The dashboard Lessons icon opens the existing searchable Lesson Hub.
-$("lessonsShortcut").addEventListener("click",()=>{
- const lessonHub=$("lessonHub");
- if(lessonHub){
-  lessonHub.scrollIntoView({behavior:"smooth",block:"start"});
-  lessonHub.setAttribute("tabindex","-1");
-  lessonHub.focus({preventScroll:true});
+if(resourceFilter){
+ resourceFilter.addEventListener("change",()=>{
+  const chosen=resourceFilter.value;
+
+  document.querySelectorAll(".resource-card").forEach(card=>{
+   const categories=(card.dataset.category||"").split(" ");
+
+   card.style.display=
+    (chosen==="All"||categories.includes(chosen))
+    ?"block":"none";
+  });
  }
-});
+ );
+}
+// Dashboard shortcuts: each button opens its matching section.
+function openSection(sectionId){
+ const section=$(sectionId);
+ if(section){
+  section.scrollIntoView({behavior:"smooth",block:"start"});
+  section.setAttribute("tabindex","-1");
+  section.focus({preventScroll:true});
+ }
+}
 
-$("globalLibraryShortcut").addEventListener("click",()=>{
- const library=$("globalLibrary");
- if(library){library.scrollIntoView({behavior:"smooth",block:"start"});}
+$("lessonsShortcut")?.addEventListener("click",()=>openSection("lessonHub"));
+$("globalLibraryShortcut")?.addEventListener("click",()=>openSection("globalLibrary"));
+$("onlineLessonsShortcut")?.addEventListener("click",()=>{
+ openSection("onlineLessonsPanel");
+ renderGlobalOnlineLessons();
 });
 
 const lessons = [
@@ -1791,7 +1904,7 @@ $("logoutBtn").addEventListener("click",async()=>{
 });
 
 
-// LEVEL 31 — Shared classroom records. Classroom membership is verified by Firestore rules.
+// LEVEL 32 — Shared classroom records. Classroom membership is verified by Firestore rules.
 let activeSharedClassId="";
 let activeSharedClass=null;
 function makeClassCode(){return Math.random().toString(36).slice(2,10).toUpperCase();}
@@ -1864,7 +1977,211 @@ $("postSharedAssignmentBtn").addEventListener("click",async()=>{const user=auth.
 $("submitSharedWorkBtn").addEventListener("click",async()=>{const user=auth.currentUser;const assignmentId=$("sharedSubmissionAssignment").value;const answer=$("sharedSubmissionAnswer").value.trim();if(!user||!activeSharedClassId||!assignmentId||!answer){showMessage("Choose an assignment and enter your work.",true);return;}try{const assignment=await getDoc(doc(db,"classrooms",activeSharedClassId,"assignments",assignmentId));if(!assignment.exists())throw new Error("Assignment not found.");const profile=await getDoc(doc(db,"users",user.uid));await addDoc(collection(db,"classrooms",activeSharedClassId,"submissions"),{assignmentId,assignmentTitle:assignment.data().title||"Assignment",studentUid:user.uid,studentName:profile.exists()?(profile.data().name||"Student"):"Student",studentEmail:user.email||"",answer,reviewed:false,submittedAt:serverTimestamp()});$("sharedSubmissionAnswer").value="";showMessage("Your work has been submitted to the classroom teacher.");}catch(e){showMessage("Could not submit work: "+e.message,true);}});
 $("sharedClassSelect").addEventListener("change",loadSelectedSharedClass);
 $("refreshSharedClassesBtn").addEventListener("click",loadSharedClassrooms);
+// LEVEL 32 — GLOBAL ONLINE LESSONS CATALOGUE
 
+const globalOnlineResources = [
+ {
+  name:"REB e-Learning",
+  country:"Rwanda",
+  subject:"General",
+  level:"All Levels",
+  type:"Courses",
+  description:"Digital learning resources from Rwanda Education Board.",
+  url:"https://elearning.reb.rw/"
+ },
+ {
+  name:"Ingazi",
+  country:"Rwanda",
+  subject:"General",
+  level:"All Levels",
+  type:"Courses",
+  description:"Explore Rwanda-based learning opportunities.",
+  url:"https://www.ingazi.rw/"
+ },
+ {
+  name:"Khan Academy",
+  country:"International",
+  subject:"Mathematics",
+  level:"All Levels",
+  type:"Lessons",
+  description:"Free lessons and practice in mathematics and other subjects.",
+  url:"https://www.khanacademy.org/"
+ },
+ {
+  name:"BBC Bitesize",
+  country:"United Kingdom",
+  subject:"General",
+  level:"Primary (P1–P6)",
+  type:"Lessons",
+  description:"School learning resources, explanations and revision.",
+  url:"https://www.bbc.co.uk/bitesize"
+ },
+ {
+  name:"OpenStax",
+  country:"United States",
+  subject:"Science",
+  level:"Higher Education",
+  type:"Books",
+  description:"Free, openly licensed textbooks.",
+  url:"https://openstax.org/"
+ },
+ {
+  name:"PhET Interactive Simulations",
+  country:"United States",
+  subject:"Physics",
+  level:"All Levels",
+  type:"Simulations",
+  description:"Interactive science and mathematics simulations.",
+  url:"https://phet.colorado.edu/"
+ },
+ {
+  name:"OER Commons",
+  country:"International",
+  subject:"General",
+  level:"All Levels",
+  type:"Lessons",
+  description:"Discover openly licensed teaching and learning materials.",
+  url:"https://www.oercommons.org/"
+ },
+ {
+  name:"freeCodeCamp",
+  country:"International",
+  subject:"Computer Programming",
+  level:"All Levels",
+  type:"Courses",
+  description:"Learn programming and web development.",
+  url:"https://www.freecodecamp.org/"
+ },
+ {
+  name:"Code.org",
+  country:"United States",
+  subject:"ICT",
+  level:"All Levels",
+  type:"Lessons",
+  description:"Learn computer science and coding through activities.",
+  url:"https://code.org/"
+ },
+ {
+  name:"Scratch",
+  country:"International",
+  subject:"Computer Programming",
+  level:"All Levels",
+  type:"Lessons",
+  description:"Create interactive stories, games and animations while learning programming.",
+  url:"https://scratch.mit.edu/"
+ },
+ {
+  name:"OpenLearn",
+  country:"United Kingdom",
+  subject:"General",
+  level:"Adult and Continuing Education",
+  type:"Courses",
+  description:"Free courses and learning materials from The Open University.",
+  url:"https://www.open.edu/openlearn/"
+ },
+ {
+  name:"MIT OpenCourseWare",
+  country:"United States",
+  subject:"Science",
+  level:"Higher Education",
+  type:"Courses",
+  description:"Open educational materials from MIT courses.",
+  url:"https://ocw.mit.edu/"
+ }
+];
+
+function renderGlobalOnlineLessons(){
+ const search=$("onlineLessonSearch").value.toLowerCase().trim();
+ const level=$("onlineLessonLevel").value;
+ const subject=$("onlineLessonSubject").value;
+ const type=$("onlineLessonType").value;
+
+ const results=globalOnlineResources.filter(resource=>{
+  const matchesSearch=
+   resource.name.toLowerCase().includes(search)||
+   resource.description.toLowerCase().includes(search)||
+   resource.subject.toLowerCase().includes(search)||
+   resource.country.toLowerCase().includes(search);
+
+  const matchesLevel=
+   level==="All"||
+   resource.level==="All Levels"||
+   resource.level===level;
+
+  const matchesSubject=
+   subject==="All"||
+   resource.subject==="General"||
+   resource.subject===subject;
+
+  const matchesType=
+   type==="All"||resource.type===type;
+
+  return matchesSearch&&matchesLevel&&matchesSubject&&matchesType;
+ });
+
+ $("onlineLessonCount").textContent=
+  results.length+" learning resource(s) found.";
+
+ const box=$("onlineLessonList");
+ box.textContent="";
+
+ if(!results.length){
+  box.textContent="No resources match your search. Try changing your filters.";
+  return;
+ }
+
+ results.forEach(resource=>{
+  const card=document.createElement("article");
+  card.className="online-resource-card";
+
+  const heading=document.createElement("h3");
+  heading.textContent=resource.name;
+
+  const details=document.createElement("p");
+  details.textContent=
+   resource.country+" | "+resource.subject+" | "+resource.type;
+
+  const education=document.createElement("p");
+  education.textContent="Education level: "+resource.level;
+
+  const description=document.createElement("p");
+  description.textContent=resource.description;
+
+  const link=document.createElement("a");
+  link.href=resource.url;
+  link.target="_blank";
+  link.rel="noopener noreferrer";
+  link.textContent="Visit Learning Platform";
+
+  card.append(
+   heading,
+   details,
+   education,
+   description,
+   link
+  );
+
+  box.appendChild(card);
+ });
+}
+
+$("onlineLessonSearch").addEventListener(
+ "input",renderGlobalOnlineLessons
+);
+
+$("onlineLessonLevel").addEventListener(
+ "change",renderGlobalOnlineLessons
+);
+
+$("onlineLessonSubject").addEventListener(
+ "change",renderGlobalOnlineLessons
+);
+
+$("onlineLessonType").addEventListener(
+ "change",renderGlobalOnlineLessons
+);
+
+renderGlobalOnlineLessons();
 onAuthStateChanged(auth,async user=>{
  if(user){
   $("authSection").classList.add("hidden");
