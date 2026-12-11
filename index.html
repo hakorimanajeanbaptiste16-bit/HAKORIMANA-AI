@@ -184,8 +184,114 @@ footer{text-align:center;padding:20px;color:#64748b}
 
 .online-resource-card a:hover{
   background:#1d5ca5;
+}/* HAKORIMANA AI PROFESSIONAL HOMEPAGE */
+.hero-section {
+  text-align: center;
+  padding: 55px 20px;
+  margin: 20px auto;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #102b55, #1769aa);
+  color: white;
+}
+
+.hero-section h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  margin-bottom: 15px;
+}
+
+.hero-section p {
+  font-size: 18px;
+  line-height: 1.7;
+  max-width: 750px;
+  margin: 0 auto 25px;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-buttons a {
+  display: inline-block;
+  padding: 13px 22px;
+  border-radius: 10px;
+  background: white;
+  color: #102b55;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.hero-buttons a:hover {
+  background: #e3efff;
+}
+
+.homepage-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 18px;
+  margin: 25px 0;
+}
+
+.homepage-feature {
+  background: white;
+  padding: 22px;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+.homepage-feature h3 {
+  color: #1769aa;
+}
+
+.homepage-feature p {
+  line-height: 1.6;
+}
+
+@media(max-width:600px) {
+  .hero-section {
+    padding: 35px 15px;
+  }
 }</style>
 </head><body>
+  <section class="hero-section">
+  <h1>Welcome to HAKORIMANA AI</h1>
+
+  <p>
+    Learn, Practice and Achieve.
+    Your learning journey starts here.
+    Explore lessons, improve your skills and discover new opportunities.
+  </p>
+
+  <div class="hero-buttons">
+    <a href="#lessonHub">Explore Lessons</a>
+    <a href="#dashboard">AI Assistant</a>
+  </div>
+</section>
+
+<section class="homepage-features">
+  <div class="homepage-feature">
+    <h3>📚 Online Lessons</h3>
+    <p>Explore educational lessons and learning resources.</p>
+  </div>
+
+  <div class="homepage-feature">
+    <h3>🤖 AI Assistant</h3>
+    <p>Get support with your learning activities.</p>
+  </div>
+
+  <div class="homepage-feature">
+    <h3>🏫 Online Classrooms</h3>
+    <p>Connect with learning activities and assignments.</p>
+  </div>
+
+  <div class="homepage-feature">
+    <h3>🎯 Learning Goals</h3>
+    <p>Track your progress and celebrate achievements.</p>
+  </div>
+</section>
 <div style="text-align:center;padding:20px;background:white;">
   <img
     src="hakorimana-ai-founder.jpg"
