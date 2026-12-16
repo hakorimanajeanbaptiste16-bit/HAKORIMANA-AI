@@ -2015,27 +2015,53 @@ $("refreshProgressBtn").addEventListener("click",async()=>{
  showMessage("Learning progress refreshed.");
 });
 
+
 $("registerBtn").addEventListener("click",async()=>{
  const name=$("registerName").value.trim();
  const email=$("registerEmail").value.trim();
  const password=$("registerPassword").value;
+
  if(!name||!email||!password){
-  showMessage("Please fill in all registration fields.",true);return;
+  showMessage("Please fill in all registration fields.",true);
+  return;
  }
+
  if(password.length<6){
-  showMessage("Your password must contain at least 6 characters.",true);return;
+  showMessage("Your password must contain at least 6 characters.",true);
+  return;
  }
+
  try{
   showMessage("Creating your account...");
-  const result=await createUserWithEmailAndPassword(auth,email,password);
-  await setDoc(doc(db,"users",result.user.uid),{
-   name,email,createdAt:serverTimestamp()
-  },{merge:true});
-  showMessage("Registration successful!");
+
+  const {data,error}=await supabaseClient.auth.signUp({
+   email:email,
+   password:password,
+   options:{data:{name:name}}
+  });
+
+  if(error) throw error;
+
+  if(data.session && data.user){
+   const {error:profileError}=await supabaseClient
+    .from("profiles")
+    .upsert({
+     id:data.user.id,
+     name:name,
+     email:email
+    },{onConflict:"id"});
+
+   if(profileError) throw profileError;
+   showMessage("Registration successful!");
+  }else{
+   showMessage("Account created! Check your email to confirm your account, then log in.");
+  }
+
  }catch(error){
   showMessage("Registration error: "+error.message,true);
  }
 });
+
 
 $("loginBtn").addEventListener("click",async()=>{
  const email=$("loginEmail").value.trim();
