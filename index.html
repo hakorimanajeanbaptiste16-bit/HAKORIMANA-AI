@@ -778,7 +778,8 @@ function setupOnlineClassOptions(){
 }
 
 async function loadOnlineClasses(){
-const {data:{user},error:authError}=await supabaseClient.auth.getUser();
+async function markLessonComplete(id){
+  const {data:{user},error:authError}=await supabaseClient.auth.getUser();
 if(authError||!user)return;
  const box=$("onlineClassesList");box.textContent="Loading online classes...";
  try{
