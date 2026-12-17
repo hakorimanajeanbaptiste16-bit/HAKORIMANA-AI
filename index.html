@@ -932,67 +932,145 @@ if(authError||!user)return;
  }catch(error){box.textContent="Could not load submissions: "+error.message;}
 }
 
+
 async function loadSubmissionsForTeacher(){
- const user=auth.currentUser;if(!user)return;
- const box=$("teacherSubmissionsList");box.textContent="Loading submitted work...";
+ const {data:{user},error:authError}=await supabaseClient.auth.getUser();
+
+ if(authError||!user)return;
+
+ const box=$("teacherSubmissionsList");
+ box.textContent="Loading submitted work...";
+
  try{
   const {data:items,error}=await supabaseClient
- .from("submissions")
- .select("*")
- .eq("student_id",user.id);
+   .from("submissions")
+   .select("*")
+   .order("submitted_at",{ascending:false});
 
-if(error)throw error;
+  if(error)throw error;
 
-items.sort((a,b)=>
- new Date(b.submitted_at||0)-new Date(a.submitted_at||0)
-);
-  const reviewedCount=items.filter(item=>item.reviewed).length;
-  $("teacherTotalSubmissions").textContent=items.length;
+  const submissions=items||[];
+
+  const reviewedCount=submissions.filter(item=>item.reviewed).length;
+
+  $("teacherTotalSubmissions").textContent=submissions.length;
   $("teacherReviewedSubmissions").textContent=reviewedCount;
-  $("teacherPendingSubmissions").textContent=items.length-reviewedCount;
+  $("teacherPendingSubmissions").textContent=submissions.length-reviewedCount;
+
   box.textContent="";
-  if(!items.length){box.textContent="No submissions are saved in this account yet.";return;}
-  items.forEach(item=>{
-   const card=document.createElement("article");card.className="assignment-card";
-   const title=document.createElement("h3");title.textContent=item.assignment_title||"Homework submission";
-   const learner=document.createElement("p");learner.textContent="Submitted by: "+(item.studentName||"Learner")+" • "+(item.studentEmail||"");
-   const subject=document.createElement("p");subject.className="assignment-meta";subject.textContent="Subject: "+(item.subject||"Not specified")+" • Submitted: "+formatDate(item.submittedAt);
-   const answerLabel=document.createElement("strong");answerLabel.textContent="Learner's work:";
-   const answer=document.createElement("p");answer.textContent=item.answer||"No answer provided.";
-   const status=document.createElement("span");status.className="status-pill";status.textContent=item.reviewed?"Reviewed":"Awaiting review";
-   const markLabel=document.createElement("label");markLabel.textContent="Mark / score (example: 8/10):";
-   const markInput=document.createElement("input");markInput.type="text";markInput.maxLength=30;markInput.placeholder="Enter mark, e.g. 8/10";markInput.value=item.mark||"";
-   const feedbackLabel=document.createElement("label");feedbackLabel.textContent="Feedback for the learner:";
-   const feedbackInput=document.createElement("textarea");feedbackInput.rows=3;feedbackInput.maxLength=2000;feedbackInput.placeholder="Explain what was done well and what can be improved...";feedbackInput.value=item.feedback||"";
-   const reviewBtn=document.createElement("button");reviewBtn.textContent=item.reviewed?"Update and Save Review":"Save Teacher Review";
+
+  if(!submissions.length){
+   box.textContent="No submissions are saved in this account yet.";
+   return;
+  }
+
+  submissions.forEach(item=>{
+   const card=document.createElement("article");
+   card.className="assignment-card";
+
+   const title=document.createElement("h3");
+   title.textContent=item.assignment_title||"Homework submission";
+
+   const learner=document.createElement("p");
+   learner.textContent="Submitted by: "+(item.student_name||"Learner")+" • "+(item.student_email||"");
+
+   const subject=document.createElement("p");
+   subject.className="assignment-meta";
+   subject.textContent="Submitted: "+(item.submitted_at?new Date(item.submitted_at).toLocaleString():"Date unavailable");
+
+   const answerLabel=document.createElement("strong");
+   answerLabel.textContent="Learner's work:";
+
+   const answer=document.createElement("p");
+   answer.textContent=item.answer||"No answer provided.";
+
+   const status=document.createElement("span");
+   status.className="status-pill";
+   status.textContent=item.reviewed?"Reviewed":"Awaiting review";
+
+   const markLabel=document.createElement("label");
+   markLabel.textContent="Mark / score (example: 8/10):";
+
+   const markInput=document.createElement("input");
+   markInput.type="text";
+   markInput.maxLength=30;
+   markInput.placeholder="Enter mark, e.g. 8/10";
+   markInput.value=item.mark||"";
+
+   const feedbackLabel=document.createElement("label");
+   feedbackLabel.textContent="Feedback for the learner:";
+
+   const feedbackInput=document.createElement("textarea");
+   feedbackInput.rows=3;
+   feedbackInput.maxLength=2000;
+   feedbackInput.placeholder="Explain what was done well and what can be improved...";
+   feedbackInput.value=item.feedback||"";
+
+   const reviewBtn=document.createElement("button");
+   reviewBtn.textContent=item.reviewed?"Update and Save Review":"Save Teacher Review";
+
    reviewBtn.addEventListener("click",async()=>{
     const mark=markInput.value.trim();
     const feedback=feedbackInput.value.trim();
-    if(!mark){showMessage("Please enter a mark before saving the review.",true);markInput.focus();return;}
-    if(!feedback){showMessage("Please write feedback for the learner.",true);feedbackInput.focus();return;}
-    reviewBtn.disabled=true;reviewBtn.textContent="Saving review...";
+
+    if(!mark){
+     showMessage("Please enter a mark before saving the review.",true);
+     markInput.focus();
+     return;
+    }
+
+    if(!feedback){
+     showMessage("Please write feedback for the learner.",true);
+     feedbackInput.focus();
+     return;
+    }
+
+    reviewBtn.disabled=true;
+    reviewBtn.textContent="Saving review...";
+
     try{
-     await setDoc(doc(db,"users",user.uid,"submissions",item.id),{
-      mark,feedback,reviewed:true,reviewedAt:serverTimestamp(),reviewedBy:user.uid
-     },{merge:true});
+     const {error:reviewError}=await supabaseClient
+      .from("submissions")
+      .update({
+       mark:mark,
+       marks:mark,
+       feedback:feedback,
+       reviewed:true,
+       reviewed_by:user.id,
+       reviewed_at:new Date().toISOString()
+      })
+      .eq("id",item.id);
+
+     if(reviewError)throw reviewError;
+
      await loadSubmissionsForTeacher();
      showMessage("Teacher mark and feedback saved successfully.");
+
     }catch(error){
-     reviewBtn.disabled=false;reviewBtn.textContent="Save Teacher Review";
+     reviewBtn.disabled=false;
+     reviewBtn.textContent=item.reviewed?"Update and Save Review":"Save Teacher Review";
      showMessage("Could not save review: "+error.message,true);
     }
    });
+
    card.append(title,learner,subject,answerLabel,answer,status,markLabel,markInput,feedbackLabel,feedbackInput,reviewBtn);
+
    if(item.reviewed){
-    const previous=document.createElement("p");previous.className="small-note";previous.textContent="Last reviewed: "+formatDate(item.reviewedAt);card.appendChild(previous);
+    const previous=document.createElement("p");
+    previous.className="small-note";
+    previous.textContent="Last reviewed: "+(item.reviewed_at?new Date(item.reviewed_at).toLocaleString():"Date unavailable");
+    card.appendChild(previous);
    }
+
    box.appendChild(card);
   });
+
  }catch(error){
   box.textContent="Could not load submissions: "+error.message;
   showMessage("Teacher submissions error: "+error.message,true);
  }
 }
+
 
 $("createAssignmentBtn").addEventListener("click",async()=>{
  const user=auth.currentUser;if(!user){showMessage("Please log in first.",true);return;}
