@@ -1049,31 +1049,66 @@ function showRolePanel(role){
 }
 
 async function loadTeacherPlans(){
- const user=auth.currentUser;
- if(!user)return;
+ const {data:{user},error:authError}=await supabaseClient.auth.getUser();
+ if(authError||!user)return;
+
  const box=$("teacherPlansList");
  box.textContent="Loading your teaching plans...";
- try{
-  const snapshot=await getDocs(collection(db,"users",user.uid,"teacherPlans"));
-  box.textContent="";
-  if(snapshot.empty){box.textContent="No teaching plans saved yet.";return;}
-  snapshot.forEach(item=>{
-   const data=item.data();
-   const card=document.createElement("div");card.className="history-item";
-   const heading=document.createElement("strong");heading.textContent=data.title||"Untitled plan";
-   const meta=document.createElement("p");meta.textContent=(data.level||"")+" • "+(data.subject||"");
-   const notes=document.createElement("p");notes.textContent=data.notes||"No notes added.";
-   card.append(heading,meta,notes);box.appendChild(card);
-  });
- }catch(error){box.textContent="Could not load plans: "+error.message;}
-}
 
+ try{
+  const {data:plans,error}=await supabaseClient
+   .from("teacher_plans")
+   .select("*")
+   .eq("owner_id",user.id);
+
+  if(error)throw error;
+
+  box.textContent="";
+
+  if(!plans||plans.length===0){
+   box.textContent="No teaching plans saved yet.";
+   return;
+  }
+
+  plans.forEach(data=>{
+   const card=document.createElement("div");
+   card.className="history-item";
+
+   const heading=document.createElement("strong");
+   heading.textContent=data.title||"Untitled plan";
+
+   const meta=document.createElement("p");
+   meta.textContent=(data.level||"")+" • "+(data.subjects||"");
+
+   const notes=document.createElement("p");
+   notes.textContent=data.notes||"No notes added.";
+
+   card.append(heading,meta,notes);
+   box.appendChild(card);
+  });
+
+ }catch(error){
+  box.textContent="Could not load plans: "+error.message;
+ }
+}
 $("accountRole").addEventListener("change",()=>showRolePanel($("accountRole").value));
 $("saveRoleBtn").addEventListener("click",async()=>{
- const user=auth.currentUser;if(!user){showMessage("Please log in first.",true);return;}
+const {data:{user},error:authError}=await supabaseClient.auth.getUser();
+
+if(authError||!user){
+ showMessage("Please log in first.",true);
+ return;
+}
  try{
   const role=$("accountRole").value;
-  await setDoc(doc(db,"users",user.uid),{role:role},{merge:true});
+ const {error:roleError}=await supabaseClient
+ .from("profiles")
+ .upsert({
+  id:user.id,
+  role:role
+ });
+
+if(roleError)throw roleError;
   showRolePanel(role);
   showAssignmentPanels(role);
   await loadSharedClassrooms();
@@ -1085,12 +1120,27 @@ $("saveRoleBtn").addEventListener("click",async()=>{
 
 $("studentLessonsBtn").addEventListener("click",()=>$("lessonHub").scrollIntoView({behavior:"smooth",block:"start"}));
 $("saveTeacherPlanBtn").addEventListener("click",async()=>{
- const user=auth.currentUser;if(!user){showMessage("Please log in first.",true);return;}
+const {data:{user},error:authError}=await supabaseClient.auth.getUser();
+
+if(authError||!user){
+ showMessage("Please log in first.",true);
+ return;
+}
  const title=$("teacherPlanTitle").value.trim();
  const notes=$("teacherPlanNotes").value.trim();
  if(!title){showMessage("Enter a lesson or activity title.",true);return;}
  try{
-  await addDoc(collection(db,"users",user.uid,"teacherPlans"),{title,level:$("teacherPlanLevel").value,subject:$("teacherPlanSubject").value,notes,createdAt:serverTimestamp()});
+  const {error:planError}=await supabaseClient
+ .from("teacher_plans")
+ .insert({
+  owner_id:user.id,
+  title:title,
+  level:$("teacherPlanLevel").value,
+  subjects:$("teacherPlanSubject").value,
+  notes:notes
+ });
+
+if(planError)throw planError;
   $("teacherPlanTitle").value="";$("teacherPlanNotes").value="";
   await loadTeacherPlans();showMessage("Teaching plan saved to your account.");
  }catch(error){showMessage("Could not save teaching plan: "+error.message,true);}
@@ -1448,17 +1498,24 @@ function openLesson(id){
  box.scrollIntoView({behavior:"smooth",block:"start"});
 }
 
-async function markLessonComplete(id){
- const user=auth.currentUser;
- if(!user){
-  showMessage("Please log in before saving lesson completion.",true);
+
+ const {data:{user},error:authError}=await supabaseClient.auth.getUser();
+
+ if(authError||!user){
+  showMessage("Please log in first.",true);
   return;
  }
+
  try{
-  await setDoc(doc(db,"users",user.uid,"completedLessons",id),{
-   lessonId:id,
-   completedAt:serverTimestamp()
-  });
+  const {error:completionError}=await supabaseClient
+ .from("completed_lessons")
+ .upsert({
+  user_id:user.id,
+  lesson_id:id,
+  completed_at:new Date().toISOString()
+ },{onConflict:"user_id,lesson_id"});
+
+if(completionError)throw completionError;
   completedLessons.add(id);
   completedLessonDates.set(id,new Date());
   renderCertificates();
