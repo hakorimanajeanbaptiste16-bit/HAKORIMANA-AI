@@ -1525,21 +1525,33 @@ if(completionError)throw completionError;
  }
 }
 
+
 async function loadCompletedLessons(user){
   completedLessons=new Set();
   completedLessonDates=new Map();
- try{
-   const snap=await getDocs(userLessons(user.uid));
-   snap.forEach(d=>{
-    completedLessons.add(d.id);
-    const data=d.data();
-    completedLessonDates.set(d.id,data.completedAt||null);
-   });
-   renderCertificates();
+
+  if(!user)return;
+
+  try{
+    const {data:lessons,error}=await supabaseClient
+      .from("completed_lessons")
+      .select("*")
+      .eq("user_id",user.id);
+
+    if(error)throw error;
+
+    (lessons||[]).forEach(d=>{
+      completedLessons.add(d.lesson_id);
+      completedLessonDates.set(d.lesson_id,d.completed_at||null);
+    });
+
+    renderCertificates();
+
   }catch(error){
-   showMessage("Could not load completed lessons: "+error.message,true);
- }
+    showMessage("Could not load completed lessons: "+error.message,true);
+  }
 }
+
 
 function makeCertificateId(lessonId){
  const userId=auth.currentUser?.uid||"STUDENT";
