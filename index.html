@@ -789,8 +789,11 @@ if(authError||!user)return;
 
 if(error) throw error;
   box.textContent="";
-  if(snapshot.empty){box.textContent="No online classes saved yet.";return;}
-  const records=[];snapshot.forEach(item=>records.push({id:item.id,...item.data()}));
+ if(!snapshot||snapshot.length===0){
+ box.textContent="No online classes saved yet.";
+ return;
+}
+  const records=snapshot;
   records.sort((a,b)=>((a.date||"")+ (a.time||"")).localeCompare((b.date||"")+(b.time||"")));
   records.forEach(item=>{
    const card=document.createElement("div");card.className="history-item";
@@ -801,7 +804,18 @@ if(error) throw error;
    const remove=document.createElement("button");remove.textContent="Delete";remove.className="danger";
    remove.addEventListener("click",async()=>{
     if(!confirm("Delete this saved online class?"))return;
-    try{await deleteDoc(doc(db,"users",user.uid,"onlineClasses",item.id));await loadOnlineClasses();showMessage("Online class deleted.");}
+   try{
+ const {error:deleteError}=await supabaseClient
+  .from("online_classes")
+  .delete()
+  .eq("id",item.id)
+  .eq("teacher_id",user.id);
+
+ if(deleteError)throw deleteError;
+
+ await loadOnlineClasses();
+ showMessage("Online class deleted.");
+}
     catch(error){showMessage("Could not delete class: "+error.message,true);}
    });
    card.append(heading,meta,notes,link,document.createElement("br"),remove);box.appendChild(card);
@@ -846,7 +860,8 @@ function showAssignmentPanels(role){
 }
 
 async function loadAssignments(){
- const user=auth.currentUser;if(!user)return;
+ const {data:{user},error:authError}=await supabaseClient.auth.getUser();
+if(authError||!user)return;
  const teacherBox=$("teacherAssignmentsList");
  const studentBox=$("studentAssignmentsList");
  const select=$("submissionAssignment");
