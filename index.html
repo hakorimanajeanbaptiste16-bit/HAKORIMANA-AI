@@ -778,10 +778,16 @@ function setupOnlineClassOptions(){
 }
 
 async function loadOnlineClasses(){
- const user=auth.currentUser;if(!user)return;
+const {data:{user},error:authError}=await supabaseClient.auth.getUser();
+if(authError||!user)return;
  const box=$("onlineClassesList");box.textContent="Loading online classes...";
  try{
-  const snapshot=await getDocs(collection(db,"users",user.uid,"onlineClasses"));
+  const {data:snapshot,error}=await supabaseClient
+ .from("online_classes")
+ .select("*")
+ .eq("teacher_id",user.id);
+
+if(error) throw error;
   box.textContent="";
   if(snapshot.empty){box.textContent="No online classes saved yet.";return;}
   const records=[];snapshot.forEach(item=>records.push({id:item.id,...item.data()}));
