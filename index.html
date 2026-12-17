@@ -824,18 +824,31 @@ if(error) throw error;
 }
 
 $("saveOnlineClassBtn").addEventListener("click",async()=>{
- const user=auth.currentUser;if(!user){showMessage("Please log in first.",true);return;}
+ const {data:{user},error:authError}=await supabaseClient.auth.getUser();
+
+if(authError||!user){
+ showMessage("Please log in first.",true);
+ return;
+}
  const title=$("onlineClassTitle").value.trim();
  const link=$("onlineClassLink").value.trim();
  if(!title){showMessage("Enter a class title.",true);return;}
  try{const parsed=new URL(link);if(parsed.protocol!=="https:"){showMessage("Please use a secure https:// meeting link.",true);return;}}
  catch(_){showMessage("Enter a valid online meeting link beginning with https://.",true);return;}
  try{
-  await addDoc(collection(db,"users",user.uid,"onlineClasses"),{
-   title,subject:$("onlineClassSubject").value,date:$("onlineClassDate").value,
-   time:$("onlineClassTime").value,link,notes:$("onlineClassNotes").value.trim(),
-   createdAt:serverTimestamp()
-  });
+  const {error:classError}=await supabaseClient
+ .from("online_classes")
+ .insert({
+  owner_id:user.id,
+  title:title,
+  subject:$("onlineClassSubject").value,
+  class_date:$("onlineClassDate").value,
+  class_time:$("onlineClassTime").value,
+  link:link,
+  notes:$("onlineClassNotes").value.trim()
+ });
+
+if(classError)throw classError;
   $("onlineClassTitle").value="";$("onlineClassDate").value="";$("onlineClassTime").value="";$("onlineClassLink").value="";$("onlineClassNotes").value="";
   await loadOnlineClasses();showMessage("Online class saved to your account.");
  }catch(error){showMessage("Could not save online class: "+error.message,true);}
@@ -895,7 +908,9 @@ if(authError||!user)return;
 }
 
 async function loadMySubmissions(){
- const user=auth.currentUser;if(!user)return;
+ const {data:{user},error:authError}=await supabaseClient.auth.getUser();
+
+if(authError||!user)return;
  const box=$("mySubmissionsList");box.textContent="Loading your submissions...";
  try{
   const snap=await getDocs(collection(db,"users",user.uid,"submissions"));
@@ -907,7 +922,7 @@ async function loadMySubmissions(){
    const card=document.createElement("article");card.className="assignment-card";
    const title=document.createElement("h3");title.textContent=item.assignmentTitle||"Homework submission";
    const status=document.createElement("span");status.className="status-pill";status.textContent=item.reviewed?"Reviewed":"Awaiting review";
-   const date=document.createElement("p");date.className="assignment-meta";date.textContent="Submitted: "+formatDate(item.submittedAt);
+   const date=document.createElement("p");date.className="assignment-meta";date.textContent="Submitted: "+(item.submitted_at?new Date(item.submitted_at).toLocaleString():"Date unavailable");
    const answerLabel=document.createElement("strong");answerLabel.textContent="Your submitted work:";
    const answer=document.createElement("p");answer.textContent=item.answer||"No answer saved.";
    card.append(title,status,date,answerLabel,answer);
@@ -921,9 +936,16 @@ async function loadSubmissionsForTeacher(){
  const user=auth.currentUser;if(!user)return;
  const box=$("teacherSubmissionsList");box.textContent="Loading submitted work...";
  try{
-  const snap=await getDocs(collection(db,"users",user.uid,"submissions"));
-  const items=[];snap.forEach(d=>items.push({id:d.id,...d.data()}));
-  items.sort((a,b)=>(b.submittedAt?.seconds||0)-(a.submittedAt?.seconds||0));
+  const {data:items,error}=await supabaseClient
+ .from("submissions")
+ .select("*")
+ .eq("student_id",user.id);
+
+if(error)throw error;
+
+items.sort((a,b)=>
+ new Date(b.submitted_at||0)-new Date(a.submitted_at||0)
+);
   const reviewedCount=items.filter(item=>item.reviewed).length;
   $("teacherTotalSubmissions").textContent=items.length;
   $("teacherReviewedSubmissions").textContent=reviewedCount;
@@ -932,7 +954,7 @@ async function loadSubmissionsForTeacher(){
   if(!items.length){box.textContent="No submissions are saved in this account yet.";return;}
   items.forEach(item=>{
    const card=document.createElement("article");card.className="assignment-card";
-   const title=document.createElement("h3");title.textContent=item.assignmentTitle||"Homework submission";
+   const title=document.createElement("h3");title.textContent=item.assignment_title||"Homework submission";
    const learner=document.createElement("p");learner.textContent="Submitted by: "+(item.studentName||"Learner")+" • "+(item.studentEmail||"");
    const subject=document.createElement("p");subject.className="assignment-meta";subject.textContent="Subject: "+(item.subject||"Not specified")+" • Submitted: "+formatDate(item.submittedAt);
    const answerLabel=document.createElement("strong");answerLabel.textContent="Learner's work:";
