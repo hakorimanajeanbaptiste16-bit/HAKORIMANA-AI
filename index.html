@@ -777,51 +777,118 @@ function setupOnlineClassOptions(){
  }
 }
 
-async function loadOnlineClasses(){
+
 async function markLessonComplete(id){
-  const {data:{user},error:authError}=await supabaseClient.auth.getUser();
-if(authError||!user)return;
- const box=$("onlineClassesList");box.textContent="Loading online classes...";
+ const {data:{user},error:authError}=await supabaseClient.auth.getUser();
+
+ if(authError||!user){
+  showMessage("Please log in first.",true);
+  return;
+ }
+
+ try{
+  const {error:completionError}=await supabaseClient
+   .from("completed_lessons")
+   .upsert({
+    user_id:user.id,
+    lesson_id:id,
+    completed_at:new Date().toISOString()
+   },{onConflict:"user_id,lesson_id"});
+
+  if(completionError)throw completionError;
+
+  completedLessons.add(id);
+  completedLessonDates.set(id,new Date());
+  renderCertificates();
+  showMessage("Lesson completed! Your certificate is now available in My Certificates.");
+
+ }catch(error){
+  showMessage("Could not save lesson completion: "+error.message,true);
+ }
+}
+
+async function loadOnlineClasses(){
+ const {data:{user},error:authError}=await supabaseClient.auth.getUser();
+
+ if(authError||!user)return;
+
+ const box=$("onlineClassesList");
+ box.textContent="Loading online classes...";
+
  try{
   const {data:snapshot,error}=await supabaseClient
- .from("online_classes")
- .select("*")
- .eq("teacher_id",user.id);
+   .from("online_classes")
+   .select("*")
+   .eq("owner_id",user.id);
 
-if(error) throw error;
+  if(error)throw error;
+
   box.textContent="";
- if(!snapshot||snapshot.length===0){
- box.textContent="No online classes saved yet.";
- return;
-}
+
+  if(!snapshot||snapshot.length===0){
+   box.textContent="No online classes saved yet.";
+   return;
+  }
+
   const records=snapshot;
-  records.sort((a,b)=>((a.date||"")+ (a.time||"")).localeCompare((b.date||"")+(b.time||"")));
+
+  records.sort((a,b)=>
+   ((a.class_date||"")+(a.class_time||""))
+   .localeCompare((b.class_date||"")+(b.class_time||""))
+  );
+
   records.forEach(item=>{
-   const card=document.createElement("div");card.className="history-item";
-   const heading=document.createElement("strong");heading.textContent=item.title||"Online class";
-   const meta=document.createElement("p");meta.textContent=(item.subject||"")+" • "+(item.date||"Date not set")+" • "+(item.time||"Time not set");
-   const notes=document.createElement("p");notes.textContent=item.notes||"No additional instructions.";
-   const link=document.createElement("a");link.href=item.link;link.textContent="Open meeting link ↗";link.target="_blank";link.rel="noopener noreferrer";
-   const remove=document.createElement("button");remove.textContent="Delete";remove.className="danger";
+   const card=document.createElement("div");
+   card.className="history-item";
+
+   const heading=document.createElement("strong");
+   heading.textContent=item.title||"Online class";
+
+   const meta=document.createElement("p");
+   meta.textContent=(item.subject||"")+" • "+
+    (item.class_date||"Date not set")+" • "+
+    (item.class_time||"Time not set");
+
+   const notes=document.createElement("p");
+   notes.textContent=item.notes||"No additional instructions.";
+
+   const link=document.createElement("a");
+   link.href=item.link;
+   link.textContent="Open meeting link ↗";
+   link.target="_blank";
+   link.rel="noopener noreferrer";
+
+   const remove=document.createElement("button");
+   remove.textContent="Delete";
+   remove.className="danger";
+
    remove.addEventListener("click",async()=>{
     if(!confirm("Delete this saved online class?"))return;
-   try{
- const {error:deleteError}=await supabaseClient
-  .from("online_classes")
-  .delete()
-  .eq("id",item.id)
-  .eq("teacher_id",user.id);
 
- if(deleteError)throw deleteError;
+    try{
+     const {error:deleteError}=await supabaseClient
+      .from("online_classes")
+      .delete()
+      .eq("id",item.id)
+      .eq("owner_id",user.id);
 
- await loadOnlineClasses();
- showMessage("Online class deleted.");
-}
-    catch(error){showMessage("Could not delete class: "+error.message,true);}
+     if(deleteError)throw deleteError;
+
+     await loadOnlineClasses();
+     showMessage("Online class deleted.");
+
+    }catch(error){
+     showMessage("Could not delete class: "+error.message,true);
+    }
    });
-   card.append(heading,meta,notes,link,document.createElement("br"),remove);box.appendChild(card);
+
+   card.append(heading,meta,notes,link,document.createElement("br"),remove);
+   box.appendChild(card);
   });
- }catch(error){box.textContent="Could not load online classes: "+error.message;}
+
+ }catch(error){
+  box.textContent="Could not load online classes: "+error.message;
+ }
 }
 
 $("saveOnlineClassBtn").addEventListener("click",async()=>{
