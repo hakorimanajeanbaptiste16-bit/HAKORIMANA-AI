@@ -2725,10 +2725,19 @@ async function handleSupabaseAuthState(user){
  }
 }
 
+
 supabaseClient.auth.onAuthStateChange((event,session)=>{
+ if(event==="PASSWORD_RECOVERY"){
+  $("authSection").classList.add("hidden");
+  $("dashboard").classList.add("hidden");
+  $("passwordResetSection").classList.remove("hidden");
+  return;
+ }
+
  const user=session?.user||null;
  Promise.resolve().then(()=>handleSupabaseAuthState(user));
 });
+
 
 renderLessons();
 </script>
