@@ -1667,31 +1667,6 @@ function openLesson(id){
 }
 
 
- const {data:{user},error:authError}=await supabaseClient.auth.getUser();
-
- if(authError||!user){
-  showMessage("Please log in first.",true);
-  return;
- }
-
- try{
-  const {error:completionError}=await supabaseClient
- .from("completed_lessons")
- .upsert({
-  user_id:user.id,
-  lesson_id:id,
-  completed_at:new Date().toISOString()
- },{onConflict:"user_id,lesson_id"});
-
-if(completionError)throw completionError;
-  completedLessons.add(id);
-  completedLessonDates.set(id,new Date());
-  renderCertificates();
-  showMessage("Lesson completed! Your certificate is now available in My Certificates.");
- }catch(error){
-  showMessage("Could not save lesson completion: "+error.message,true);
- }
-}
 
 
 async function loadCompletedLessons(user){
