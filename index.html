@@ -2327,13 +2327,26 @@ $("registerBtn").addEventListener("click",async()=>{
 });
 
 
+
 $("loginBtn").addEventListener("click",async()=>{
  const email=$("loginEmail").value.trim();
  const password=$("loginPassword").value;
- if(!email||!password){showMessage("Please enter your email and password.",true);return;}
+
+ if(!email||!password){
+  showMessage("Please enter your email and password.",true);
+  return;
+ }
+
  try{
   showMessage("Logging in...");
-  await signInWithEmailAndPassword(auth,email,password);
+
+  const {data,error}=await supabaseClient.auth.signInWithPassword({
+   email:email,
+   password:password
+  });
+
+  if(error) throw error;
+
   showMessage("Login successful!");
  }catch(error){
   showMessage("Login error: "+error.message,true);
@@ -2342,7 +2355,10 @@ $("loginBtn").addEventListener("click",async()=>{
 
 $("logoutBtn").addEventListener("click",async()=>{
  try{
-  await signOut(auth);
+  const {error}=await supabaseClient.auth.signOut();
+
+  if(error) throw error;
+
   showMessage("You have logged out.");
  }catch(error){
   showMessage("Logout error: "+error.message,true);
