@@ -2332,6 +2332,30 @@ $("loginBtn").addEventListener("click",async()=>{
  }
 });
 
+$("resetPasswordBtn").addEventListener("click",async()=>{
+ const email=$("loginEmail").value.trim();
+
+ if(!email){
+  showMessage("Enter your email address first.",true);
+  return;
+ }
+
+ try{
+  showMessage("Sending password reset email...");
+
+  const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{
+   redirectTo:"https://hakorimanajeanbaptiste16-bit.github.io/HAKORIMANA-AI/"
+  });
+
+  if(error)throw error;
+
+  showMessage("Password reset email sent. Check your inbox.");
+
+ }catch(error){
+  showMessage("Password reset error: "+error.message,true);
+ }
+});
+
 $("logoutBtn").addEventListener("click",async()=>{
  try{
   const {error}=await supabaseClient.auth.signOut();
