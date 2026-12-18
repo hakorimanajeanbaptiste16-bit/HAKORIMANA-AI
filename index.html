@@ -1146,7 +1146,11 @@ async function loadSubmissionsForTeacher(){
 
 
 $("createAssignmentBtn").addEventListener("click",async()=>{
- const user=auth.currentUser;if(!user){showMessage("Please log in first.",true);return;}
+ const {data:{user},error:authError}=await supabaseClient.auth.getUser();
+if(authError||!user){
+ showMessage("Please log in first.",true);
+ return;
+}
  const title=$("assignmentTitle").value.trim();
  const instructions=$("assignmentInstructions").value.trim();
  if(!title||!instructions){showMessage("Enter an assignment title and instructions.",true);return;}
