@@ -1697,7 +1697,7 @@ async function loadCompletedLessons(user){
 
 
 function makeCertificateId(lessonId){
- const userId=auth.currentUser?.uid||"STUDENT";
+ const userId=supabaseClient.auth.currentUser?.id||"STUDENT";
  const safeUser=userId.replace(/[^A-Za-z0-9]/g,"").slice(0,8).toUpperCase()||"STUDENT";
  const safeLesson=String(lessonId).replace(/[^A-Za-z0-9]/g,"").slice(0,10).toUpperCase()||"LESSON";
  return "HAI-"+safeUser+"-"+safeLesson;
