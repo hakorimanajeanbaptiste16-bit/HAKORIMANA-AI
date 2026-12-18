@@ -2276,7 +2276,10 @@ $("registerBtn").addEventListener("click",async()=>{
   const {data,error}=await supabaseClient.auth.signUp({
    email:email,
    password:password,
-   options:{data:{name:name}}
+   options:{
+ data:{name:name},
+ emailRedirectTo:"https://hakorimanajeanbaptiste16-bit.github.io/HAKORIMANA-AI/"
+}
   });
 
   if(error) throw error;
