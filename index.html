@@ -2,2776 +2,461 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>HAKORIMANA AI - Level 32 Global Online Lessons Catalogue</title>
-<meta name="description" content="HAKORIMANA AI — Learn, Practice and Achieve. An educational platform supporting learners and teachers.">
-
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://hakorimanajeanbaptiste16-bit.github.io/HAKORIMANA-AI/">
-<meta property="og:title" content="HAKORIMANA AI">
-<meta property="og:description" content="Learn, Practice and Achieve with HAKORIMANA AI.">
-<meta property="og:image" content="https://hakorimanajeanbaptiste16-bit.github.io/HAKORIMANA-AI/hakorimana-ai-social-preview.jpg">
-
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="HAKORIMANA AI">
-<meta name="twitter:description" content="Learn, Practice and Achieve with HAKORIMANA AI.">
-<meta name="twitter:image" content="https://hakorimanajeanbaptiste16-bit.github.io/HAKORIMANA-AI/hakorimana-ai-social-preview.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAKORIMANA AI | Rwanda Learning Hub</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#1e293b}
-header{background:#123b70;color:white;text-align:center;padding:22px}
-main{max-width:1100px;margin:20px auto;padding:15px}
-.panel{background:white;padding:20px;margin-bottom:20px;border-radius:12px;box-shadow:0 2px 8px #00000012}
-h2{color:#123b70}
-input,select,textarea{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #cbd5e1;border-radius:7px;font-size:15px}
-button{background:#1765b1;color:white;border:0;padding:11px 16px;margin:5px 4px 5px 0;border-radius:7px;cursor:pointer}
-button:hover{background:#10477e}
-.secondary{background:#64748b}
-.danger{background:#c62828}
-.download{background:#15803d}
-.hidden{display:none}
-#message{font-weight:bold;margin:12px 0;color:#1765b1}
-.small-note{color:#64748b;font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:15px 0}
-.stat-card{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:15px;text-align:center}
-.stat-card h3{font-size:26px;margin:8px;color:#123b70}
-.progress-track{height:17px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin:8px 0}
-.progress-fill{height:100%;width:0;background:#1765b1;transition:width .3s}
-.chat-message,.history-item,.lesson-card{padding:14px;margin:12px 0;border-radius:9px;border:1px solid #cbd5e1;overflow-wrap:anywhere}
-.question{background:#dbeafe}
-.answer{background:#dcfce7}
-.lesson-card{background:#f8fafc}
-.lesson-content{line-height:1.7}
-.badge{background:#eff6ff;padding:10px;border-radius:8px}
-footer{text-align:center;padding:20px;color:#64748b}
-.certificate {
-  position: relative;
-  background: linear-gradient(135deg,#fffef7,#fff9df);
-  border: 8px double #b58a20;
-  outline: 1px solid #d9bd69;
-  outline-offset: -15px;
-  padding: 42px 30px;
-  margin: 22px 0;
-  text-align: center;
-  border-radius: 8px;
-  page-break-inside: avoid;
-  color: #26364a;
-}
-.certificate-brand {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 74px;
-  height: 74px;
-  margin: 0 auto 12px;
-  border: 3px solid #b58a20;
-  border-radius: 50%;
-  color: #123b70;
-  font-weight: bold;
-  font-size: 20px;
-  letter-spacing: 1px;
-}
-.certificate h2 {
-  color: #8a6815;
-  font-size: 27px;
-  letter-spacing: 1px;
-  margin: 10px 0;
-}
-.certificate-name {
-  font-size: 27px;
-  font-weight: bold;
-  color: #123b70;
-  margin: 22px 0;
-  border-bottom: 1px solid #c9a94e;
-  display: inline-block;
-  min-width: 60%;
-  padding: 0 12px 8px;
-}
-.certificate-course {
-  color: #123b70;
-  font-size: 22px;
-  margin: 18px 0;
-}
-.certificate-meta {
-  line-height: 1.8;
-  margin-top: 18px;
-}
-.certificate-id {
-  font-weight: bold;
-  color: #765a12;
-  letter-spacing: .5px;
-  margin-top: 22px;
-}
-.certificate-footer {
-  border-top: 1px solid #d8c27e;
-  margin-top: 28px;
-  padding-top: 12px;
-  font-size: 12px;
-  color: #64748b;
-}
-.certificate-actions {
-  margin-top: 15px;
-}
-.lesson-shortcut-wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.lesson-shortcut{display:flex;align-items:center;gap:12px;background:#eaf3ff;color:#123b70;border:2px solid #bfdbfe;border-radius:12px;padding:14px 20px;font-size:17px;font-weight:bold;min-width:190px;text-align:left}
-.lesson-shortcut:hover{background:#dbeafe;color:#123b70}
-.lesson-shortcut-icon{font-size:30px;line-height:1}
-.lesson-shortcut small{display:block;font-size:12px;font-weight:normal;color:#475569;margin-top:3px}
-
-.assignment-card{padding:15px;margin:12px 0;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc}
-.assignment-card h3{margin-top:0;color:#123b70}
-.assignment-meta{font-size:13px;color:#64748b}
-.status-pill{display:inline-block;padding:4px 9px;border-radius:20px;background:#e0f2fe;color:#075985;font-size:12px;font-weight:bold}
-.notice{background:#fff7ed;border-left:4px solid #f59e0b;padding:12px;border-radius:6px;color:#7c2d12}
-
-@media print {
-  @page { size: landscape; margin: 12mm; }
-  body * {
-    visibility: hidden;
-  }
-
-  #certificateList, #certificateList * {
-    visibility: visible;
-  }
-
-  #certificateList {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-  }
-
-  .certificate-actions {
-    display: none;
-  }
-}#onlineLessonsPanel{
-  margin-top:20px;
-}
-
-#onlineLessonsPanel input,
-#onlineLessonsPanel select{
-  width:100%;
-  padding:12px;
-  margin:7px 0;
-  border:1px solid #cbd5e1;
-  border-radius:8px;
-  font-size:15px;
-}
-
-.online-resource-card{
-  background:white;
-  border:1px solid #dbe3ee;
-  border-radius:10px;
-  padding:15px;
-  margin:12px 0;
-}
-
-.online-resource-card h3{
-  margin-top:0;
-  color:#123b70;
-}
-
-.online-resource-card a{
-  display:inline-block;
-  margin-top:8px;
-  padding:10px 15px;
-  background:#123b70;
-  color:white;
-  text-decoration:none;
-  border-radius:7px;
-}
-
-.online-resource-card a:hover{
-  background:#1d5ca5;
-}/* HAKORIMANA AI PROFESSIONAL HOMEPAGE */
-.hero-section {
-  text-align: center;
-  padding: 55px 20px;
-  margin: 20px auto;
-  border-radius: 20px;
-  background: linear-gradient(135deg, #102b55, #1769aa);
-  color: white;
-}
-
-.hero-section h1 {
-  font-size: clamp(30px, 5vw, 48px);
-  margin-bottom: 15px;
-}
-
-.hero-section p {
-  font-size: 18px;
-  line-height: 1.7;
-  max-width: 750px;
-  margin: 0 auto 25px;
-}
-
-.hero-buttons {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.hero-buttons a {
-  display: inline-block;
-  padding: 13px 22px;
-  border-radius: 10px;
-  background: white;
-  color: #102b55;
-  font-weight: bold;
-  text-decoration: none;
-}
-
-.hero-buttons a:hover {
-  background: #e3efff;
-}
-
-.homepage-features {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 18px;
-  margin: 25px 0;
-}
-
-.homepage-feature {
-  background: white;
-  padding: 22px;
-  border-radius: 14px;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
-  text-align: center;
-}
-
-.homepage-feature h3 {
-  color: #1769aa;
-}
-
-.homepage-feature p {
-  line-height: 1.6;
-}
-
-@media(max-width:600px) {
-  .hero-section {
-    padding: 35px 15px;
-  }
-}</style>
-</head><body>
-  <section class="hero-section">
-  <h1>Welcome to HAKORIMANA AI</h1>
-
-  <p>
-    Learn, Practice and Achieve.
-    Your learning journey starts here.
-    Explore lessons, improve your skills and discover new opportunities.
-  </p>
-
-  <div class="hero-buttons">
-    <a href="#lessonHub">Explore Lessons</a>
-    <a href="#dashboard">AI Assistant</a>
-  </div>
-</section>
-
-<section class="homepage-features">
-  <div class="homepage-feature">
-    <h3>📚 Online Lessons</h3>
-    <p>Explore educational lessons and learning resources.</p>
-  </div>
-
-  <div class="homepage-feature">
-    <h3>🤖 AI Assistant</h3>
-    <p>Get support with your learning activities.</p>
-  </div>
-
-  <div class="homepage-feature">
-    <h3>🏫 Online Classrooms</h3>
-    <p>Connect with learning activities and assignments.</p>
-  </div>
-
-  <div class="homepage-feature">
-    <h3>🎯 Learning Goals</h3>
-    <p>Track your progress and celebrate achievements.</p>
-  </div>
-</section>
-<div style="text-align:center;padding:20px;background:white;">
-  <img
-    src="hakorimana-ai-founder.jpg"
-    alt="HAKORIMANA AI Founder"
-    style="display:block;width:100%;max-width:450px;height:auto;object-fit:contain;margin:auto;border-radius:12px;"
-  >
-</div>
-
+:root{--blue:#155eef;--navy:#102a43;--light:#f3f7fc;--ink:#243b53;--green:#16803c;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--light);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(120deg,#102a43,#155eef);color:#fff;padding:26px 5%;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+header h1{margin:0;font-size:clamp(24px,4vw,34px)}header p{margin:5px 0 0;color:#e5efff}
+main{max-width:1150px;margin:24px auto;padding:0 16px}.panel{background:#fff;border-radius:14px;padding:22px;margin:16px 0;box-shadow:0 3px 15px #102a4310}
+h2{margin-top:0;color:var(--navy)}h3{color:var(--navy)}label{display:block;font-weight:700;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}button{border:0;border-radius:8px;background:var(--blue);color:#fff;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;margin:8px 6px 0 0}
+button:hover{filter:brightness(.94)}button.secondary{background:#52667a}button.danger{background:#b42318}button.green{background:#16803c}
+.hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:16px}
+.card{border:1px solid #e1e8f0;border-radius:10px;padding:15px;margin:12px 0;background:#fff}.muted{color:#627d98;font-size:.93rem}.status{font-weight:700;color:var(--green)}
+nav{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}nav button{background:#e7efff;color:#174ea6}nav button.active{background:var(--blue);color:#fff}
+.tab{display:none}.tab.active{display:block}.message{padding:12px;border-radius:8px;margin:12px 0;background:#eaf2ff;color:#174ea6;white-space:pre-wrap}.message.error{background:#fff0ef;color:var(--red)}
+.chat{height:300px;overflow:auto;border:1px solid #d9e2ec;border-radius:10px;padding:12px;background:#fbfdff}.bubble{padding:10px 12px;border-radius:10px;margin:8px 0;white-space:pre-wrap}.question{background:#e8f1ff;margin-left:8%}.answer{background:#eaf7ee;margin-right:8%}
+footer{text-align:center;padding:25px;color:#627d98}
+@media(max-width:600px){header{padding:20px 16px}.panel{padding:16px}}
+</style>
+</head>
+<body>
 <header>
-<h1>HAKORIMANA AI</h1>
-<p>Learning, Knowledge and Educational Support</p>
-<strong>RWANDA LEARNING HUB</strong>
+ <div><h1>HAKORIMANA AI</h1><p>Learn, Practise and Achieve — Rwanda Learning Hub</p></div>
+ <div id="headerAccount" class="hidden"><span id="headerEmail"></span> <button class="secondary" id="logoutBtn">Log out</button></div>
 </header>
-
 <main>
-<div id="message"></div>
+<div id="message" class="message">Welcome to HAKORIMANA AI. Create an account or log in to continue.</div>
 
 <section id="authSection" class="panel">
-<h2>Welcome to HAKORIMANA AI</h2>
-<p>Create an account or log in to continue.</p>
-
-<h3>Create Account</h3>
-<input id="registerName" placeholder="Your full name">
-<input id="registerEmail" type="email" placeholder="Email address">
-<input id="registerPassword" type="password" placeholder="Create password">
-<button id="registerBtn">Register</button>
-
-<hr>
-<h3>Log In</h3>
-<input id="loginEmail" type="email" placeholder="Email address">
-<input id="loginPassword" type="password" placeholder="Password">
-<button id="loginBtn">Log In</button>
-<button id="resetPasswordBtn" class="secondary">Forgot Password?</button>
+ <h2>Welcome</h2><p class="muted">Sign in to access your lessons, classes, assignments and learning assistant.</p>
+ <div class="grid">
+  <div class="card">
+   <h3>Log in</h3>
+   <label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com">
+   <label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Your password">
+   <button id="loginBtn">Log in</button>
+   <button class="secondary" id="forgotBtn">Forgot password?</button>
+  </div>
+  <div class="card">
+   <h3>Create an account</h3>
+   <label for="registerName">Full name</label><input id="registerName" placeholder="Your full name">
+   <label for="registerEmail">Email address</label><input id="registerEmail" type="email" autocomplete="email" placeholder="you@example.com">
+   <label for="registerPassword">Password (at least 6 characters)</label><input id="registerPassword" type="password" autocomplete="new-password">
+   <label for="registerRole">Account type</label><select id="registerRole"><option value="student">Student / Learner</option><option value="teacher">Teacher</option></select>
+   <button class="green" id="registerBtn">Create account</button>
+  </div>
+ </div>
 </section>
-<section id="passwordResetSection" class="hidden">
- <h2>Choose a New Password</h2>
- <input id="newPassword" type="password" placeholder="Enter new password">
- <button id="saveNewPasswordBtn">Save New Password</button>
+
+<section id="resetSection" class="panel hidden">
+ <h2>Reset your password</h2>
+ <label for="resetEmail">Account email</label><input id="resetEmail" type="email">
+ <button id="sendResetBtn">Send password reset link</button>
 </section>
+
 <section id="dashboard" class="hidden">
-
-<div class="panel">
-<h2>Your Dashboard</h2>
-<p>Welcome, <strong id="profileName">Student</strong>!</p>
-<p id="profileEmail"></p>
-<button id="logoutBtn" class="secondary">Log Out</button>
-</div>
-
-<div class="panel" id="roleDashboard">
-  <h2>👩‍🏫 Teacher and Student Dashboard</h2>
-  <p>Choose how you use HAKORIMANA AI. Your choice is saved to your signed-in account.</p>
-  <label for="accountRole">My role:</label>
-  <select id="accountRole">
-    <option value="student">Student / Learner</option>
-    <option value="teacher">Teacher / Educator</option>
-  </select>
-  <button id="saveRoleBtn">Save My Role</button>
-  <div id="studentRolePanel" class="badge">
-    <h3>🎓 Student Space</h3>
-    <p>Open lessons, complete quizzes, track your learning progress and view certificates you earn.</p>
-    <button type="button" id="studentLessonsBtn">Browse Lessons</button>
-  </div>
-  <div id="teacherRolePanel" class="badge hidden">
-    <h3>📘 Teacher Space — My Lesson Planner</h3>
-    <p>Create a private teaching plan for your own account. These plans are not yet shared with students.</p>
-    <label for="teacherPlanTitle">Lesson or activity title:</label>
-    <input id="teacherPlanTitle" maxlength="120" placeholder="Example: Introduction to fractions">
-    <label for="teacherPlanLevel">Education level:</label>
-    <select id="teacherPlanLevel"></select>
-    <label for="teacherPlanSubject">Subject:</label>
-    <select id="teacherPlanSubject"></select>
-    <label for="teacherPlanNotes">Learning objectives / teaching notes:</label>
-    <textarea id="teacherPlanNotes" rows="3" maxlength="2000" placeholder="Write the objectives, activities or resources..."></textarea>
-    <button id="saveTeacherPlanBtn">Save Teaching Plan</button>
-    <h3>My Saved Teaching Plans</h3>
-    <div id="teacherPlansList">No teaching plans saved yet.</div>
-  </div>
-  <p class="small-note">Teacher plans are private to the teacher account in this version. A future class-sharing feature will need class membership and appropriate Firestore security rules.</p>
-</div>
-
-<div class="panel" id="onlineClassesPanel">
-  <h2>💻 Online Classes and Enrolment</h2>
-  <p>Create an online class or save a class invitation received from a teacher. Share the meeting link and class details with enrolled learners.</p>
-  <label for="onlineClassTitle">Class title:</label>
-  <input id="onlineClassTitle" maxlength="120" placeholder="Example: Mathematics — Fractions">
-  <label for="onlineClassSubject">Subject:</label>
-  <select id="onlineClassSubject"></select>
-  <label for="onlineClassDate">Class date:</label>
-  <input id="onlineClassDate" type="date">
-  <label for="onlineClassTime">Class time:</label>
-  <input id="onlineClassTime" type="time">
-  <label for="onlineClassLink">Online meeting link (https://):</label>
-  <input id="onlineClassLink" type="url" placeholder="https://meet.google.com/...">
-  <label for="onlineClassNotes">Description / enrolment instructions:</label>
-  <textarea id="onlineClassNotes" rows="3" maxlength="1200" placeholder="Add the teacher name, class code or instructions..."></textarea>
-  <button id="saveOnlineClassBtn">Save Online Class</button>
-  <h3>My Online Classes</h3>
-  <div id="onlineClassesList">Your saved online classes will appear here.</div>
-  <p class="small-note">Classes are saved privately in the signed-in account. To enrol learners in a teacher's class, the teacher must share the invitation details and meeting link. Cross-account enrolment and live video hosting are not enabled yet.</p>
-</div>
-
-
-<div class="panel" id="sharedClassroomPanel">
- <h2>🏫 Level 32 — Shared Online Classrooms</h2>
- <p>Teachers can create a class and share its joining code. Students can join using the code. Class assignments and submissions are shared between enrolled accounts.</p>
- <div id="teacherClassroomTools" class="badge hidden">
-  <h3>Create a classroom</h3>
-  <label for="sharedClassName">Class name:</label><input id="sharedClassName" maxlength="100" placeholder="Example: P5 Mathematics">
-  <label for="sharedClassSubject">Subject:</label><select id="sharedClassSubject"></select>
-  <label for="sharedClassLevel">Education level:</label><select id="sharedClassLevel"></select>
-  <button id="createSharedClassBtn">Create Class and Joining Code</button>
-  <p id="newClassCode" aria-live="polite"></p>
-  <h3>Post an assignment to selected class</h3>
-  <label for="sharedAssignmentTitle">Assignment title:</label><input id="sharedAssignmentTitle" maxlength="140" placeholder="Example: Fractions exercise">
-  <label for="sharedAssignmentInstructions">Instructions:</label><textarea id="sharedAssignmentInstructions" rows="4" maxlength="5000" placeholder="Write the questions and instructions..."></textarea>
-  <label for="sharedAssignmentDue">Due date (optional):</label><input id="sharedAssignmentDue" type="date">
-  <button id="postSharedAssignmentBtn">Post Assignment to Class</button>
+ <div class="panel">
+  <h2 id="welcomeTitle">Your learning dashboard</h2>
+  <p class="muted">Account: <span id="profileEmail"></span> · Role: <strong id="profileRole"></strong></p>
+  <label for="roleSelect">Dashboard role</label><select id="roleSelect"><option value="student">Student / Learner</option><option value="teacher">Teacher</option></select>
+  <button id="saveRoleBtn" class="secondary">Save role</button>
  </div>
- <div class="badge" id="studentClassroomTools">
-  <h3>Join a classroom</h3>
-  <label for="classJoinCode">Enter the joining code from your teacher:</label><input id="classJoinCode" maxlength="12" placeholder="Example: ABC12345" autocomplete="off">
-  <button id="joinSharedClassBtn">Join Class</button>
- </div>
- <h3>My Shared Classrooms</h3>
- <button id="refreshSharedClassesBtn" class="secondary">Refresh My Classes</button>
- <label for="sharedClassSelect">Choose a classroom:</label><select id="sharedClassSelect"><option value="">No classroom selected</option></select>
- <div id="sharedClassDetails">Your shared classrooms will appear here.</div>
- <h3>Assignments in this classroom</h3><div id="sharedAssignmentsList">Select a classroom to view its assignments.</div>
- <div id="sharedStudentSubmit" class="hidden">
-  <h3>Submit work to this classroom</h3>
-  <label for="sharedSubmissionAssignment">Assignment:</label><select id="sharedSubmissionAssignment"><option value="">Select an assignment</option></select>
-  <label for="sharedSubmissionAnswer">Your work:</label><textarea id="sharedSubmissionAnswer" rows="5" maxlength="10000" placeholder="Write your answers here..."></textarea>
-  <button id="submitSharedWorkBtn">Submit Work</button>
- </div>
- <div id="sharedTeacherReviews" class="hidden"><h3>Student submissions and reviews</h3><div id="sharedSubmissionsList">No submissions loaded.</div></div>
- <p class="small-note">Joining codes should only be shared with intended learners. Do not share passwords. Classroom data is available only to the teacher and enrolled members under the Level 32 Firestore rules.</p>
-</div>
+ <nav>
+  <button class="active" data-tab="lessonsTab">Lessons</button>
+  <button data-tab="assistantTab">AI Assistant</button>
+  <button data-tab="assignmentsTab">Assignments</button>
+  <button data-tab="classroomsTab">Classrooms</button>
+  <button data-tab="onlineTab">Online classes</button>
+  <button data-tab="plansTab">Teacher plans</button>
+  <button data-tab="profileTab">My profile</button>
+ </nav>
 
-<div class="panel" id="teacherAssignmentsPanel">
-  <h2>📝 Level 30 — Assignments and Teacher Review Workspace</h2>
-  <p>Create homework and assignments for your learners.</p>
-  <label for="assignmentTitle">Assignment title:</label>
-  <input id="assignmentTitle" maxlength="140" placeholder="Example: Fractions practice">
-  <label for="assignmentLevel">Education level:</label>
-  <select id="assignmentLevel"></select>
-  <label for="assignmentSubject">Subject:</label>
-  <select id="assignmentSubject"></select>
-  <label for="assignmentInstructions">Instructions / questions:</label>
-  <textarea id="assignmentInstructions" rows="4" maxlength="5000" placeholder="Write the homework instructions and questions..."></textarea>
-  <label for="assignmentDueDate">Due date (optional):</label>
-  <input id="assignmentDueDate" type="date">
-  <button id="createAssignmentBtn">Create Assignment</button>
-  <h3>My Created Assignments</h3>
-  <div id="teacherAssignmentsList">Your assignments will appear here.</div>
-  <h3>Student Submissions to Review</h3>
+ <section id="lessonsTab" class="tab active panel">
+  <h2>Learning lessons</h2>
   <div class="grid">
-    <div class="stat-card"><p>Total submissions</p><h3 id="teacherTotalSubmissions">0</h3></div>
-    <div class="stat-card"><p>Awaiting review</p><h3 id="teacherPendingSubmissions">0</h3></div>
-    <div class="stat-card"><p>Reviewed</p><h3 id="teacherReviewedSubmissions">0</h3></div>
+   <div><label for="lessonSearch">Search lessons</label><input id="lessonSearch" placeholder="Search by title or subject"></div>
+   <div><label for="lessonSubject">Subject</label><select id="lessonSubject"><option value="">All subjects</option><option>Mathematics</option><option>Science</option><option>English</option><option>Biology</option><option>Physics</option><option>Chemistry</option><option>Geography</option><option>History</option><option>ICT</option><option>Kinyarwanda</option><option>French</option></select></div>
+   <div><label for="lessonLevel">Level</label><select id="lessonLevel"><option value="">All levels</option><option>Nursery</option><option>Primary (P1–P6)</option><option>Lower Secondary (S1–S3)</option><option>Upper Secondary (S4–S6)</option><option>TVET</option><option>Higher Education</option></select></div>
   </div>
-  <div id="teacherSubmissionsList">Submitted work will appear here.</div>
-</div>
+  <div id="lessonsList"><p class="muted">Loading lessons...</p></div>
+  <div id="teacherLessonForm" class="card hidden">
+   <h3>Add a lesson (teacher)</h3>
+   <label for="newLessonTitle">Lesson title</label><input id="newLessonTitle">
+   <label for="newLessonSubject">Subject</label><input id="newLessonSubject" placeholder="Mathematics">
+   <label for="newLessonLevel">Level</label><input id="newLessonLevel" placeholder="Primary (P1–P6)">
+   <label for="newLessonContent">Lesson content</label><textarea id="newLessonContent"></textarea>
+   <button id="addLessonBtn">Publish lesson</button>
+  </div>
+ </section>
 
-<div class="panel" id="studentAssignmentsPanel">
-  <h2>📚 Homework — Student Workspace</h2>
-  <p>Read an assignment, complete your work and submit it for review.</p>
-  <div id="studentAssignmentsList">Available assignments will appear here.</div>
-  <label for="submissionAssignment">Choose assignment:</label>
-  <select id="submissionAssignment"><option value="">Select an assignment</option></select>
-  <label for="submissionAnswer">Your answer / completed work:</label>
-  <textarea id="submissionAnswer" rows="6" maxlength="10000" placeholder="Type your answers here..."></textarea>
-  <button id="submitHomeworkBtn">Submit Homework</button>
-  <h3>My Submissions</h3>
-  <div id="mySubmissionsList">Your submitted work will appear here.</div>
-</div>
+ <section id="assistantTab" class="tab panel">
+  <h2>HAKORIMANA AI Learning Assistant</h2>
+  <label for="chatSubject">Subject</label><select id="chatSubject"><option>General</option><option>Mathematics</option><option>Science</option><option>English</option><option>Biology</option><option>Physics</option><option>Chemistry</option><option>Geography</option><option>History</option><option>ICT</option><option>Kinyarwanda</option><option>French</option></select>
+  <div id="chatBox" class="chat"><p class="muted">Ask a learning question to begin.</p></div>
+  <label for="chatQuestion">Your question</label><textarea id="chatQuestion" placeholder="Type your learning question..."></textarea>
+  <button id="sendChatBtn">Send question</button><button class="secondary" id="clearChatBtn">Clear screen</button>
+  <h3>Saved conversations</h3><button class="secondary" id="refreshHistoryBtn">Refresh history</button><div id="chatHistory"></div>
+ </section>
 
-<div class="panel" id="progressReportPanel">
-  <h2>📊 Level 30 — My Student Progress Report</h2>
-  <p>Review your own completed lessons, homework submissions, marks and teacher feedback.</p>
+ <section id="assignmentsTab" class="tab panel">
+  <h2>Assignments and homework</h2>
+  <div id="teacherAssignmentForm" class="card hidden">
+   <h3>Create assignment</h3>
+   <label for="assignmentTitle">Title</label><input id="assignmentTitle">
+   <label for="assignmentSubject">Subject</label><input id="assignmentSubject">
+   <label for="assignmentLevel">Level</label><input id="assignmentLevel">
+   <label for="assignmentInstructions">Instructions</label><textarea id="assignmentInstructions"></textarea>
+   <label for="assignmentDue">Due date</label><input id="assignmentDue" type="datetime-local">
+   <button id="createAssignmentBtn">Create assignment</button>
+  </div>
   <div class="grid">
-    <div class="stat-card"><p>Lessons completed</p><h3 id="reportLessons">0</h3></div>
-    <div class="stat-card"><p>Homework submitted</p><h3 id="reportSubmitted">0</h3></div>
-    <div class="stat-card"><p>Reviewed</p><h3 id="reportReviewed">0</h3></div>
-    <div class="stat-card"><p>Awaiting review</p><h3 id="reportPending">0</h3></div>
+   <div><h3>Available assignments</h3><div id="assignmentsList"></div></div>
+   <div><h3>Submit your work</h3>
+    <label for="submissionAssignment">Choose assignment</label><select id="submissionAssignment"><option value="">Select assignment</option></select>
+    <label for="submissionAnswer">Your answer / work</label><textarea id="submissionAnswer"></textarea>
+    <button id="submitWorkBtn">Submit homework</button>
+   </div>
   </div>
-  <h3>Performance by subject</h3>
-  <div id="reportSubjects">Select Refresh Progress Report to load your report.</div>
-  <h3>Homework marks and feedback</h3>
-  <div id="reportFeedback">No report loaded yet.</div>
-  <button id="refreshReportBtn" type="button">Refresh Progress Report</button>
-  <button id="downloadReportBtn" type="button" class="download">Download My Progress Report</button>
-  <p class="small-note">Privacy note: this report reads records stored in your own signed-in account. Important: assignments and submissions are currently stored inside the signed-in account. A teacher can review submissions saved in that same account; separate teacher/student accounts do not yet share work.</p>
-</div>
+  <h3>My submissions</h3><div id="mySubmissions"></div>
+  <div id="teacherSubmissionsArea" class="hidden"><h3>Learner submissions to review</h3><div id="teacherSubmissions"></div></div>
+ </section>
 
-<div class="panel">
-  <h2>Quick Access</h2>
-  <div class="lesson-shortcut-wrap">
-    <button type="button" id="lessonsShortcut" class="lesson-shortcut" aria-label="Open all lessons">
-      <span class="lesson-shortcut-icon" aria-hidden="true">📚</span>
-      <span>LESSONS<small>Click to explore all available lessons</small></span>
-    </button>
-    <button type="button" class="lesson-shortcut" id="globalLibraryShortcut" aria-label="Open global learning library">
-      <span class="lesson-shortcut-icon" aria-hidden="true">🌍</span>
-      <span>GLOBAL LIBRARY<small>Explore trusted online learning sites</small></span>
-    </button>
-    <button type="button" class="lesson-shortcut" id="onlineLessonsShortcut" aria-label="Open online lessons catalogue">
-      <span class="lesson-shortcut-icon" aria-hidden="true">🎓</span>
-      <span>ONLINE LESSONS<small>Search lessons from around the world</small></span>
-    </button>
+ <section id="classroomsTab" class="tab panel">
+  <h2>Shared classrooms</h2>
+  <div class="grid">
+   <div class="card" id="createClassArea"><h3>Create a classroom (teacher)</h3>
+    <label for="className">Class name</label><input id="className">
+    <label for="classSubject">Subject</label><input id="classSubject">
+    <label for="classLevel">Level</label><input id="classLevel">
+    <button id="createClassBtn">Create classroom</button><p id="createdCode" class="status"></p>
+   </div>
+   <div class="card"><h3>Join a classroom</h3>
+    <label for="joinCode">Joining code from teacher</label><input id="joinCode" maxlength="8">
+    <button id="joinClassBtn">Join classroom</button>
+   </div>
   </div>
-</div>
+  <label for="classSelect">Your classrooms</label><select id="classSelect"><option value="">No classrooms loaded</option></select>
+  <div id="classDetails" class="card">Select a classroom.</div>
+  <div id="classAssignmentTools" class="card hidden">
+   <h3>Post classroom assignment</h3><label for="classAssignmentTitle">Title</label><input id="classAssignmentTitle">
+   <label for="classAssignmentInstructions">Instructions</label><textarea id="classAssignmentInstructions"></textarea>
+   <label for="classAssignmentDue">Due date</label><input id="classAssignmentDue" type="datetime-local">
+   <button id="postClassAssignmentBtn">Post assignment</button>
+  </div>
+  <h3>Class assignments</h3><div id="classAssignments"></div>
+  <div id="classSubmitArea" class="card hidden"><h3>Submit work to this classroom</h3>
+   <label for="classSubmissionSelect">Assignment</label><select id="classSubmissionSelect"><option value="">Select assignment</option></select>
+   <label for="classSubmissionAnswer">Your work</label><textarea id="classSubmissionAnswer"></textarea>
+   <button id="submitClassWorkBtn">Submit work</button>
+  </div>
+  <div id="classReviewsArea" class="hidden"><h3>Review classroom submissions</h3><div id="classReviews"></div></div>
+ </section>
 
-<div class="panel">
-  <h2>My Certificates</h2>
-  <p>Certificates earned by passing lessons will appear here.</p>
-  <div id="certificateList">
-    No certificates earned yet.
- <button type="button" class="lesson-shortcut" id="classroomShortcut">
-  <span class="lesson-shortcut-icon">🏫</span>
-  <span>CLASSROOMS<small>Access your learning classrooms</small></span>
-</button>
+ <section id="onlineTab" class="tab panel">
+  <h2>Personal online class planner</h2>
+  <div class="grid">
+   <div><label for="onlineTitle">Class title</label><input id="onlineTitle"></div>
+   <div><label for="onlineSubject">Subject</label><input id="onlineSubject"></div>
+   <div><label for="onlineDate">Date</label><input id="onlineDate" type="date"></div>
+   <div><label for="onlineTime">Time</label><input id="onlineTime" type="time"></div>
+  </div>
+  <label for="onlineLink">Meeting link (https://)</label><input id="onlineLink" type="url">
+  <label for="onlineNotes">Notes</label><textarea id="onlineNotes"></textarea>
+  <button id="saveOnlineBtn">Save online class</button><div id="onlineClasses"></div>
+ </section>
 
-<button type="button" class="lesson-shortcut" id="assignmentsShortcut">
-  <span class="lesson-shortcut-icon">📝</span>
-  <span>ASSIGNMENTS<small>Access homework and submissions</small></span>
-</button>
+ <section id="plansTab" class="tab panel">
+  <h2>Teacher lesson plans</h2>
+  <div id="teacherPlanForm">
+   <label for="planTitle">Plan title</label><input id="planTitle">
+   <label for="planLevel">Level</label><input id="planLevel">
+   <label for="planSubject">Subject</label><input id="planSubject">
+   <label for="planNotes">Notes / lesson activities</label><textarea id="planNotes"></textarea>
+   <button id="savePlanBtn">Save lesson plan</button>
+  </div><div id="plansList"></div>
+ </section>
 
-<button type="button" class="lesson-shortcut" id="progressShortcut">
-  <span class="lesson-shortcut-icon">🎯</span>
-  <span>MY PROGRESS<small>Review your learning achievements</small></span>
-</button> </div>
-</div>
-
-<div class="panel">
-<h2>Conversation Statistics</h2>
-<div class="grid">
-<div class="stat-card"><p>Total Conversations</p><h3 id="totalCount">0</h3></div>
-<div class="stat-card"><p>General</p><h3 id="generalCount">0</h3></div>
-<div class="stat-card"><p>Mathematics</p><h3 id="mathCount">0</h3></div>
-<div class="stat-card"><p>Science</p><h3 id="scienceCount">0</h3></div>
-<div class="stat-card"><p>English</p><h3 id="englishCount">0</h3></div>
-</div>
-<h3>Five Most Recent Conversations</h3>
-<div id="recentHistory">No saved conversations yet.</div>
-<button id="refreshStatsBtn" class="secondary">Refresh Statistics</button>
-</div>
-
-<div class="panel">
-<h2>My Learning Progress</h2>
-<p>Total learning activities: <strong id="learningTotal">0</strong></p>
-<div id="progressSubjects"></div>
-<p id="learningSummary">Your learning progress will appear here.</p>
-<button id="refreshProgressBtn" class="secondary">Refresh Progress</button>
-</div>
-
-<div class="panel">
-<h2>My Learning Goals</h2>
-<label>My learning goal:</label>
-<textarea id="learningGoalInput" rows="3" placeholder="Example: I want to improve my Mathematics skills."></textarea>
-<label>Daily study target (questions):</label>
-<input id="dailyTargetInput" type="number" min="1" max="100" value="3">
-<button id="saveGoalBtn">Save My Learning Goal</button>
-<hr>
-<p>Questions saved today: <strong id="todayCount">0</strong></p>
-<p>Daily target: <strong id="targetDisplay">3</strong></p>
-<div class="progress-track"><div id="dailyProgressBar" class="progress-fill"></div></div>
-<p id="dailyGoalStatus"></p>
-</div>
-
-<div class="panel">
-<h2>My Learning Achievements</h2>
-<div class="grid">
-<div class="stat-card"><h3>🏅</h3><p>First Question</p><p id="firstBadge">Not yet earned</p></div>
-<div class="stat-card"><h3>⭐</h3><p>5 Questions</p><p id="fiveBadge">Not yet earned</p></div>
-<div class="stat-card"><h3>🏆</h3><p>10 Questions</p><p id="tenBadge">Not yet earned</p></div>
-<div class="stat-card"><h3>🎯</h3><p>Daily Target</p><p id="dailyBadge">Not yet earned</p></div>
-</div>
-<p id="achievementSummary"></p>
-</div>
-
-<div class="panel" id="lessonHub">
-<h2>Lesson Hub — All Lessons</h2>
-<p>Explore lessons from different education levels and subjects.</p>
-<label>Search lessons:</label>
-<input id="lessonSearch" placeholder="Search lesson title or topic...">
-
-<label>Education level:</label>
-<select id="levelFilter">
-<option value="All">All Education Levels</option>
-<option>Nursery / Early Childhood</option>
-<option>Primary (P1–P6)</option>
-<option>Lower Secondary (S1–S3)</option>
-<option>Upper Secondary (S4–S6)</option>
-<option>TVET / Vocational</option>
-<option>Higher Education</option>
-<option>Adult and Continuing Education</option>
-</select>
-
-<label>Subject:</label>
-<select id="lessonSubjectFilter">
-<option value="All">All Subjects</option>
-</select>
-
-<p id="lessonCount"></p>
-<div id="lessonList"></div>
-<div id="lessonViewer"></div>
-</div>
-
-<section class="panel" id="globalLibrary">
-<h2>🌍 Global Learning Library</h2>
-<p>Explore trusted learning websites from Rwanda and around the world. These links open in a new browser tab.</p>
-<label for="resourceFilter">Filter resources:</label>
-<select id="resourceFilter">
-  <option value="All">All learning resources</option>
-  <option value="Rwanda">Rwanda learning</option>
-  <option value="School">School subjects</option>
-  <option value="University">University and textbooks</option>
-  <option value="Science">Science and technology</option>
-  <option value="Skills">Digital and career skills</option>
-</select>
-<div id="globalResourceList" class="grid">
-  <article class="stat-card resource-card" data-category="Rwanda School"><h3>🇷🇼 REB e-Learning</h3><p>Rwanda curriculum learning resources for basic education.</p><a href="https://elearning.reb.rw/" target="_blank" rel="noopener noreferrer">Visit REB e-Learning ↗</a></article>
-  <article class="stat-card resource-card" data-category="Rwanda Skills"><h3>🇷🇼 Ingazi</h3><p>Digital, professional, business and career skills courses in Rwanda.</p><a href="https://www.ingazi.rw/" target="_blank" rel="noopener noreferrer">Visit Ingazi ↗</a></article>
-  <article class="stat-card resource-card" data-category="School Science"><h3>Khan Academy</h3><p>Lessons and practice in mathematics, science, computing and more.</p><a href="https://www.khanacademy.org/" target="_blank" rel="noopener noreferrer">Visit Khan Academy ↗</a></article>
-  <article class="stat-card resource-card" data-category="School"><h3>BBC Bitesize</h3><p>Study guides and revision resources for primary and secondary learners.</p><a href="https://www.bbc.co.uk/bitesize" target="_blank" rel="noopener noreferrer">Visit BBC Bitesize ↗</a></article>
-  <article class="stat-card resource-card" data-category="University School"><h3>OpenStax</h3><p>Free online textbooks for many school and university subjects.</p><a href="https://openstax.org/" target="_blank" rel="noopener noreferrer">Visit OpenStax ↗</a></article>
-  <article class="stat-card resource-card" data-category="Science School University"><h3>PhET Simulations</h3><p>Interactive science and mathematics simulations.</p><a href="https://phet.colorado.edu/" target="_blank" rel="noopener noreferrer">Visit PhET ↗</a></article>
-  <article class="stat-card resource-card" data-category="University School"><h3>OER Commons</h3><p>Searchable open educational materials for learners and teachers.</p><a href="https://www.oercommons.org/" target="_blank" rel="noopener noreferrer">Visit OER Commons ↗</a></article>
-  <article class="stat-card resource-card" data-category="Skills Science"><h3>freeCodeCamp</h3><p>Learn programming and web development through guided activities.</p><a href="https://www.freecodecamp.org/" target="_blank" rel="noopener noreferrer">Visit freeCodeCamp ↗</a></article>
-</div>
-<p class="small-note">HAKORIMANA AI links to these independent websites; it does not own their content. Some services may require an account, and course availability or fees can vary. Ask a teacher or parent for help choosing age-appropriate courses.</p>
-</section><!-- LEVEL 32: GLOBAL ONLINE LESSONS CATALOGUE -->
-<section class="panel" id="onlineLessonsPanel">
-  <h2>🌍 Level 32 – Global Online Lessons Catalogue</h2>
-
-  <p>
-    Explore educational courses and learning resources from Rwanda
-    and around the world.
-  </p>
-
-  <input
-    type="search"
-    id="onlineLessonSearch"
-    placeholder="Search courses, subjects or platforms..."
-  >
-
-  <select id="onlineLessonLevel">
-    <option value="All">All Education Levels</option>
-    <option value="Nursery / Early Childhood">Nursery</option>
-    <option value="Primary (P1–P6)">Primary (P1–P6)</option>
-    <option value="Lower Secondary (S1–S3)">Lower Secondary (S1–S3)</option>
-    <option value="Upper Secondary (S4–S6)">Upper Secondary (S4–S6)</option>
-    <option value="TVET / Vocational">TVET / Vocational</option>
-    <option value="Higher Education">Higher Education</option>
-    <option value="Adult and Continuing Education">Adult Education</option>
-    <option value="All Levels">All Levels</option>
-  </select>
-
-  <select id="onlineLessonSubject">
-    <option value="All">All Subjects</option>
-    <option>Mathematics</option>
-    <option>Science</option>
-    <option>Biology</option>
-    <option>Physics</option>
-    <option>Chemistry</option>
-    <option>English</option>
-    <option>ICT</option>
-    <option>Geography</option>
-    <option>History</option>
-    <option>Computer Programming</option>
-    <option>General</option>
-  </select>
-
-  <select id="onlineLessonType">
-    <option value="All">All Resource Types</option>
-    <option value="Lessons">Lessons</option>
-    <option value="Courses">Courses</option>
-    <option value="Videos">Videos</option>
-    <option value="Simulations">Simulations</option>
-    <option value="Books">Books</option>
-  </select>
-
-  <p id="onlineLessonCount">Loading learning resources...</p>
-
-  <div id="onlineLessonList" class="lesson-list"></div>
-
-  <p class="small-note">
-    These resources are provided by independent external platforms.
-    Some may require registration or payment. Check course age
-    requirements and choose suitable resources.
-  </p>
-</section>
-
-<div class="panel">
-<h2>Educational Assistant</h2>
-<p>Select a subject and ask an educational question.</p>
-<label>Subject:</label>
-<select id="subject"></select>
-<textarea id="questionInput" rows="4" placeholder="Write your question here..."></textarea>
-<button id="sendBtn">Send Question</button>
-<button id="clearBtn" class="secondary">Clear Visible Conversation</button>
-<h3>Conversation</h3>
-<div id="chatBox">Your questions and answers will appear here.</div>
-<p class="small-note">This is an educational demonstration assistant using prepared explanations. It is not connected to a live AI model.</p>
-</div>
-
-<div class="panel">
-<h2>Manage Saved Chat History</h2>
-<label>Search saved conversations:</label>
-<input id="historySearch" placeholder="Search questions or answers...">
-<label>Filter by subject:</label>
-<select id="historyFilter"></select>
-<button id="reloadHistoryBtn">Reload Saved Chat History</button>
-<button id="exportAllBtn" class="download">Download All Conversations</button>
-<div id="historyList"></div>
-</div>
-
+ <section id="profileTab" class="tab panel">
+  <h2>My profile</h2><p>Name: <strong id="profileName"></strong></p><p>Email: <span id="profileEmail2"></span></p>
+  <label for="goalInput">My learning goal</label><input id="goalInput" placeholder="Example: Improve my Mathematics skills">
+  <label for="dailyTarget">Daily learning target (questions)</label><input id="dailyTarget" type="number" min="1" max="100" value="3">
+  <button id="saveGoalBtn">Save learning goal</button>
+  <p id="goalStatus"></p>
+ </section>
 </section>
 </main>
-
-<footer>HAKORIMANA AI — Rwanda Learning Hub • Level 32</footer>
+<footer>HAKORIMANA AI — Rwanda Learning Hub</footer>
 
 <script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-
-
-
-// SUPABASE CONNECTION — LEVEL 33
 const SUPABASE_URL = "https://aijkspljlsoqprefyytz.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable__w05mwhCpfodnPo_f_8hlA_CXyE_sjc";
-
-const supabaseClient = createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
-);
-  // TEST SUPABASE CONNECTION
-supabaseClient
-  .from("profiles")
-  .select("id")
-  .limit(1)
-  .then(({ data, error }) => {
-    if (error) {
-      console.error("SUPABASE CONNECTION ERROR:", error.message);
-    } else {
-      console.log("SUPABASE CONNECTION SUCCESSFUL!");
-    }
-  });
-let loadedHistory = [];
-let completedLessons = new Set();
-let completedLessonDates = new Map();
-let currentDailyTarget = 3;
-
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const $ = id => document.getElementById(id);
-const subjects = [
- "General","Mathematics","Science","English","Biology",
- "Physics","Chemistry","Geography","History","ICT",
- "Entrepreneurship","Agriculture","Kinyarwanda","French"
-];
+let currentUser = null, currentProfile = null, currentClass = null;
+let lessonCache = [], assignmentCache = [];
 
-const levels = [
- "Nursery / Early Childhood",
- "Primary (P1–P6)",
- "Lower Secondary (S1–S3)",
- "Upper Secondary (S4–S6)",
- "TVET / Vocational",
- "Higher Education",
- "Adult and Continuing Education"
-];
-
-function showMessage(message,error=false){
- $("message").textContent=message;
- $("message").style.color=error?"#c62828":"#1765b1";
+function message(text, error=false){
+ const box=$("message"); box.textContent=text; box.classList.toggle("error",error);
 }
-
-function userHistory(uid){
- return collection(db,"users",uid,"chatHistory");
+function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function setTab(id){
+ document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.id===id));
+ document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));
 }
-function userLessons(uid){
- return collection(db,"users",uid,"completedLessons");
-}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
+function dateText(v){return v?new Date(v).toLocaleString():"Not set";}
+async function getUser(){const {data,error}=await supabase.auth.getUser();if(error)throw error;return data.user;}
 
-// Level 27: personal online class planner and saved class invitations.
-function setupOnlineClassOptions(){
- const select=$("onlineClassSubject");
- if(select.options.length===0){
-  subjects.filter(subject=>subject!=="General").forEach(subject=>{const option=document.createElement("option");option.value=subject;option.textContent=subject;select.appendChild(option);});
+async function loadProfile(user){
+ let {data,error}=await supabase.from("profiles").select("*").eq("id",user.id).maybeSingle();
+ if(error)throw error;
+ if(!data){
+  const fullName=user.user_metadata?.full_name||user.email?.split("@")[0]||"Learner";
+  const result=await supabase.from("profiles").upsert({id:user.id,name:fullName,full_name:fullName,email:user.email||"",role:"student"},{onConflict:"id"}).select().single();
+  if(result.error)throw result.error; data=result.data;
  }
+ currentProfile=data;
+ const name=data.name||data.full_name||"Learner", role=data.role==="teacher"?"teacher":"student";
+ $("welcomeTitle").textContent="Welcome, "+name;
+ $("profileName").textContent=name; $("profileEmail").textContent=user.email||"";
+ $("profileEmail2").textContent=user.email||""; $("profileRole").textContent=role;
+ $("roleSelect").value=role;
+ $("headerEmail").textContent=user.email||"";
+ $("teacherLessonForm").classList.toggle("hidden",role!=="teacher");
+ $("teacherAssignmentForm").classList.toggle("hidden",role!=="teacher");
+ $("teacherSubmissionsArea").classList.toggle("hidden",role!=="teacher");
+ $("createClassArea").classList.toggle("hidden",role!=="teacher");
+ $("classAssignmentTools").classList.add("hidden");
+ $("classReviewsArea").classList.add("hidden");
 }
-
-
-async function markLessonComplete(id){
- const {data:{user},error:authError}=await supabaseClient.auth.getUser();
-
- if(authError||!user){
-  showMessage("Please log in first.",true);
-  return;
- }
-
+async function loadDashboard(user){
+ currentUser=user;
+ $("authSection").classList.add("hidden"); $("resetSection").classList.add("hidden");
+ $("dashboard").classList.remove("hidden"); $("headerAccount").classList.remove("hidden");
+ await loadProfile(user);
+ await Promise.all([loadLessons(),loadAssignments(),loadMySubmissions(),loadOnlineClasses(),loadPlans(),loadGoal(),loadChatHistory(),loadClassrooms()]);
+ if(currentProfile?.role==="teacher") await loadTeacherSubmissions();
+}
+async function loadLessons(){
+ const box=$("lessonsList");box.textContent="Loading lessons...";
  try{
-  const {error:completionError}=await supabaseClient
-   .from("completed_lessons")
-   .upsert({
-    user_id:user.id,
-    lesson_id:id,
-    completed_at:new Date().toISOString()
-   },{onConflict:"user_id,lesson_id"});
-
-  if(completionError)throw completionError;
-
-  completedLessons.add(id);
-  completedLessonDates.set(id,new Date());
-  renderCertificates();
-  showMessage("Lesson completed! Your certificate is now available in My Certificates.");
-
- }catch(error){
-  showMessage("Could not save lesson completion: "+error.message,true);
- }
+  const {data,error}=await supabase.from("lessons").select("*").order("created_at",{ascending:false});
+  if(error)throw error;lessonCache=data||[];renderLessons();
+ }catch(e){box.textContent="Could not load lessons: "+e.message;}
 }
-
-async function loadOnlineClasses(){
- const {data:{user},error:authError}=await supabaseClient.auth.getUser();
-
- if(authError||!user)return;
-
- const box=$("onlineClassesList");
- box.textContent="Loading online classes...";
-
- try{
-  const {data:snapshot,error}=await supabaseClient
-   .from("online_classes")
-   .select("*")
-   .eq("owner_id",user.id);
-
-  if(error)throw error;
-
-  box.textContent="";
-
-  if(!snapshot||snapshot.length===0){
-   box.textContent="No online classes saved yet.";
-   return;
-  }
-
-  const records=snapshot;
-
-  records.sort((a,b)=>
-   ((a.class_date||"")+(a.class_time||""))
-   .localeCompare((b.class_date||"")+(b.class_time||""))
-  );
-
-  records.forEach(item=>{
-   const card=document.createElement("div");
-   card.className="history-item";
-
-   const heading=document.createElement("strong");
-   heading.textContent=item.title||"Online class";
-
-   const meta=document.createElement("p");
-   meta.textContent=(item.subject||"")+" • "+
-    (item.class_date||"Date not set")+" • "+
-    (item.class_time||"Time not set");
-
-   const notes=document.createElement("p");
-   notes.textContent=item.notes||"No additional instructions.";
-
-   const link=document.createElement("a");
-   link.href=item.link;
-   link.textContent="Open meeting link ↗";
-   link.target="_blank";
-   link.rel="noopener noreferrer";
-
-   const remove=document.createElement("button");
-   remove.textContent="Delete";
-   remove.className="danger";
-
-   remove.addEventListener("click",async()=>{
-    if(!confirm("Delete this saved online class?"))return;
-
-    try{
-     const {error:deleteError}=await supabaseClient
-      .from("online_classes")
-      .delete()
-      .eq("id",item.id)
-      .eq("owner_id",user.id);
-
-     if(deleteError)throw deleteError;
-
-     await loadOnlineClasses();
-     showMessage("Online class deleted.");
-
-    }catch(error){
-     showMessage("Could not delete class: "+error.message,true);
-    }
-   });
-
-   card.append(heading,meta,notes,link,document.createElement("br"),remove);
-   box.appendChild(card);
-  });
-
- }catch(error){
-  box.textContent="Could not load online classes: "+error.message;
- }
+function renderLessons(){
+ const q=$("lessonSearch").value.trim().toLowerCase(),s=$("lessonSubject").value,l=$("lessonLevel").value;
+ const list=lessonCache.filter(x=>(!q||(x.title||"").toLowerCase().includes(q)||(x.content||"").toLowerCase().includes(q)||(x.subject||"").toLowerCase().includes(q))&&(!s||x.subject===s)&&(!l||x.level===l));
+ const box=$("lessonsList");box.innerHTML="";
+ if(!list.length){box.textContent="No lessons found. A teacher can publish lessons after logging in.";return;}
+ list.forEach(x=>{const d=document.createElement("article");d.className="card";d.innerHTML=`<h3>${esc(x.title)}</h3><p class="muted">${esc(x.subject)} · ${esc(x.level)}</p><p>${esc(x.content||"No lesson content yet.")}</p>`;box.appendChild(d);});
 }
-
-$("saveOnlineClassBtn").addEventListener("click",async()=>{
- const {data:{user},error:authError}=await supabaseClient.auth.getUser();
-
-if(authError||!user){
- showMessage("Please log in first.",true);
- return;
-}
- const title=$("onlineClassTitle").value.trim();
- const link=$("onlineClassLink").value.trim();
- if(!title){showMessage("Enter a class title.",true);return;}
- try{const parsed=new URL(link);if(parsed.protocol!=="https:"){showMessage("Please use a secure https:// meeting link.",true);return;}}
- catch(_){showMessage("Enter a valid online meeting link beginning with https://.",true);return;}
- try{
-  const {error:classError}=await supabaseClient
- .from("online_classes")
- .insert({
-  owner_id:user.id,
-  title:title,
-  subject:$("onlineClassSubject").value,
-  class_date:$("onlineClassDate").value,
-  class_time:$("onlineClassTime").value,
-  link:link,
-  notes:$("onlineClassNotes").value.trim()
- });
-
-if(classError)throw classError;
-  $("onlineClassTitle").value="";$("onlineClassDate").value="";$("onlineClassTime").value="";$("onlineClassLink").value="";$("onlineClassNotes").value="";
-  await loadOnlineClasses();showMessage("Online class saved to your account.");
- }catch(error){showMessage("Could not save online class: "+error.message,true);}
+$("lessonSearch").addEventListener("input",renderLessons);$("lessonSubject").addEventListener("change",renderLessons);$("lessonLevel").addEventListener("change",renderLessons);
+$("addLessonBtn").addEventListener("click",async()=>{
+ try{const title=$("newLessonTitle").value.trim(),subject=$("newLessonSubject").value.trim(),level=$("newLessonLevel").value.trim(),content=$("newLessonContent").value.trim();if(!title||!subject||!level||!content)throw new Error("Complete all lesson fields.");
+ const {error}=await supabase.from("lessons").insert({title,subject,level,content});if(error)throw error;
+ ["newLessonTitle","newLessonSubject","newLessonLevel","newLessonContent"].forEach(id=>$(id).value="");await loadLessons();message("Lesson published.");}catch(e){message("Could not publish lesson: "+e.message,true);}
 });
-
-// Level 28: assignment creation, homework submission and teacher review.
-function setupAssignmentOptions(){
- const levelSelect=$("assignmentLevel");
- const subjectSelect=$("assignmentSubject");
- if(levelSelect.options.length===0){
-  levels.forEach(level=>{const o=document.createElement("option");o.value=level;o.textContent=level;levelSelect.appendChild(o);});
- }
- if(subjectSelect.options.length===0){
-  subjects.filter(subject=>subject!=="General").forEach(subject=>{const o=document.createElement("option");o.value=subject;o.textContent=subject;subjectSelect.appendChild(o);});
- }
-}
-
-function showAssignmentPanels(role){
- const teacher=role==="teacher";
- $("teacherAssignmentsPanel").classList.toggle("hidden",!teacher);
- $("studentAssignmentsPanel").classList.toggle("hidden",teacher);
-}
 
 async function loadAssignments(){
- const {data:{user},error:authError}=await supabaseClient.auth.getUser();
-if(authError||!user)return;
- const teacherBox=$("teacherAssignmentsList");
- const studentBox=$("studentAssignmentsList");
- const select=$("submissionAssignment");
- teacherBox.textContent="Loading assignments...";
- studentBox.textContent="Loading assignments...";
+ const box=$("assignmentsList");box.textContent="Loading assignments...";
  try{
-  const snap=await getDocs(collection(db,"users",user.uid,"assignments"));
-  const items=[];snap.forEach(d=>items.push({id:d.id,...d.data()}));
-  items.sort((a,b)=>(a.dueDate||"9999").localeCompare(b.dueDate||"9999"));
-  teacherBox.textContent="";studentBox.textContent="";
-  select.innerHTML='<option value="">Select an assignment</option>';
-  if(!items.length){
-   teacherBox.textContent="No assignments created yet.";
-   studentBox.textContent="No assignments are available in this account yet.";
-   return;
-  }
-  items.forEach(item=>{
-   const option=document.createElement("option");option.value=item.id;option.textContent=item.title||"Untitled assignment";select.appendChild(option);
-   const card=document.createElement("article");card.className="assignment-card";
-   const title=document.createElement("h3");title.textContent=item.title||"Untitled assignment";
-   const meta=document.createElement("p");meta.className="assignment-meta";meta.textContent=[item.subject,item.level,item.dueDate?"Due: "+item.dueDate:"No due date"].filter(Boolean).join(" • ");
-   const instructions=document.createElement("p");instructions.textContent=item.instructions||"No instructions provided.";
-   card.append(title,meta,instructions);
-   teacherBox.appendChild(card);
-   const studentCard=card.cloneNode(true);studentBox.appendChild(studentCard);
-  });
- }catch(error){
-  teacherBox.textContent="Could not load assignments: "+error.message;
-  studentBox.textContent="Could not load assignments: "+error.message;
- }
+  const {data,error}=await supabase.from("assignments").select("*").order("created_at",{ascending:false});
+  if(error)throw error;assignmentCache=data||[];const select=$("submissionAssignment");select.innerHTML='<option value="">Select assignment</option>';
+  box.innerHTML="";
+  assignmentCache.forEach(a=>{const o=document.createElement("option");o.value=a.id;o.textContent=a.title;select.appendChild(o);
+   const c=document.createElement("article");c.className="card";c.innerHTML=`<h3>${esc(a.title)}</h3><p class="muted">${esc(a.subject||"")} · ${esc(a.level||"")} · Due: ${esc(a.due_date||"Not set")}</p><p>${esc(a.instructions)}</p>`;box.appendChild(c);});
+  if(!assignmentCache.length)box.textContent="No assignments available yet.";
+ }catch(e){box.textContent="Could not load assignments: "+e.message;}
 }
-
-async function loadMySubmissions(){
- const {data:{user},error:authError}=await supabaseClient.auth.getUser();
-
-if(authError||!user)return;
- const box=$("mySubmissionsList");box.textContent="Loading your submissions...";
- try{
-  const snap=await getDocs(collection(db,"users",user.uid,"submissions"));
-  const items=[];snap.forEach(d=>items.push({id:d.id,...d.data()}));
-  items.sort((a,b)=>(b.submittedAt?.seconds||0)-(a.submittedAt?.seconds||0));
-  box.textContent="";
-  if(!items.length){box.textContent="You have not submitted any homework yet.";return;}
-  items.forEach(item=>{
-   const card=document.createElement("article");card.className="assignment-card";
-   const title=document.createElement("h3");title.textContent=item.assignmentTitle||"Homework submission";
-   const status=document.createElement("span");status.className="status-pill";status.textContent=item.reviewed?"Reviewed":"Awaiting review";
-   const date=document.createElement("p");date.className="assignment-meta";date.textContent="Submitted: "+(item.submitted_at?new Date(item.submitted_at).toLocaleString():"Date unavailable");
-   const answerLabel=document.createElement("strong");answerLabel.textContent="Your submitted work:";
-   const answer=document.createElement("p");answer.textContent=item.answer||"No answer saved.";
-   card.append(title,status,date,answerLabel,answer);
-   if(item.reviewed){const mark=document.createElement("p");mark.textContent="Teacher mark: "+(item.mark??"Not given");const feedback=document.createElement("p");feedback.textContent="Teacher feedback: "+(item.feedback||"No feedback");card.append(mark,feedback);}
-   box.appendChild(card);
-  });
- }catch(error){box.textContent="Could not load submissions: "+error.message;}
-}
-
-
-async function loadSubmissionsForTeacher(){
- const {data:{user},error:authError}=await supabaseClient.auth.getUser();
-
- if(authError||!user)return;
-
- const box=$("teacherSubmissionsList");
- box.textContent="Loading submitted work...";
-
- try{
-  const {data:items,error}=await supabaseClient
-   .from("submissions")
-   .select("*")
-   .order("submitted_at",{ascending:false});
-
-  if(error)throw error;
-
-  const submissions=items||[];
-
-  const reviewedCount=submissions.filter(item=>item.reviewed).length;
-
-  $("teacherTotalSubmissions").textContent=submissions.length;
-  $("teacherReviewedSubmissions").textContent=reviewedCount;
-  $("teacherPendingSubmissions").textContent=submissions.length-reviewedCount;
-
-  box.textContent="";
-
-  if(!submissions.length){
-   box.textContent="No submissions are saved in this account yet.";
-   return;
-  }
-
-  submissions.forEach(item=>{
-   const card=document.createElement("article");
-   card.className="assignment-card";
-
-   const title=document.createElement("h3");
-   title.textContent=item.assignment_title||"Homework submission";
-
-   const learner=document.createElement("p");
-   learner.textContent="Submitted by: "+(item.student_name||"Learner")+" • "+(item.student_email||"");
-
-   const subject=document.createElement("p");
-   subject.className="assignment-meta";
-   subject.textContent="Submitted: "+(item.submitted_at?new Date(item.submitted_at).toLocaleString():"Date unavailable");
-
-   const answerLabel=document.createElement("strong");
-   answerLabel.textContent="Learner's work:";
-
-   const answer=document.createElement("p");
-   answer.textContent=item.answer||"No answer provided.";
-
-   const status=document.createElement("span");
-   status.className="status-pill";
-   status.textContent=item.reviewed?"Reviewed":"Awaiting review";
-
-   const markLabel=document.createElement("label");
-   markLabel.textContent="Mark / score (example: 8/10):";
-
-   const markInput=document.createElement("input");
-   markInput.type="text";
-   markInput.maxLength=30;
-   markInput.placeholder="Enter mark, e.g. 8/10";
-   markInput.value=item.mark||"";
-
-   const feedbackLabel=document.createElement("label");
-   feedbackLabel.textContent="Feedback for the learner:";
-
-   const feedbackInput=document.createElement("textarea");
-   feedbackInput.rows=3;
-   feedbackInput.maxLength=2000;
-   feedbackInput.placeholder="Explain what was done well and what can be improved...";
-   feedbackInput.value=item.feedback||"";
-
-   const reviewBtn=document.createElement("button");
-   reviewBtn.textContent=item.reviewed?"Update and Save Review":"Save Teacher Review";
-
-   reviewBtn.addEventListener("click",async()=>{
-    const mark=markInput.value.trim();
-    const feedback=feedbackInput.value.trim();
-
-    if(!mark){
-     showMessage("Please enter a mark before saving the review.",true);
-     markInput.focus();
-     return;
-    }
-
-    if(!feedback){
-     showMessage("Please write feedback for the learner.",true);
-     feedbackInput.focus();
-     return;
-    }
-
-    reviewBtn.disabled=true;
-    reviewBtn.textContent="Saving review...";
-
-    try{
-     const {error:reviewError}=await supabaseClient
-      .from("submissions")
-      .update({
-       mark:mark,
-       marks:mark,
-       feedback:feedback,
-       reviewed:true,
-       reviewed_by:user.id,
-       reviewed_at:new Date().toISOString()
-      })
-      .eq("id",item.id);
-
-     if(reviewError)throw reviewError;
-
-     await loadSubmissionsForTeacher();
-     showMessage("Teacher mark and feedback saved successfully.");
-
-    }catch(error){
-     reviewBtn.disabled=false;
-     reviewBtn.textContent=item.reviewed?"Update and Save Review":"Save Teacher Review";
-     showMessage("Could not save review: "+error.message,true);
-    }
-   });
-
-   card.append(title,learner,subject,answerLabel,answer,status,markLabel,markInput,feedbackLabel,feedbackInput,reviewBtn);
-
-   if(item.reviewed){
-    const previous=document.createElement("p");
-    previous.className="small-note";
-    previous.textContent="Last reviewed: "+(item.reviewed_at?new Date(item.reviewed_at).toLocaleString():"Date unavailable");
-    card.appendChild(previous);
-   }
-
-   box.appendChild(card);
-  });
-
- }catch(error){
-  box.textContent="Could not load submissions: "+error.message;
-  showMessage("Teacher submissions error: "+error.message,true);
- }
-}
-
-
 $("createAssignmentBtn").addEventListener("click",async()=>{
- const {data:{user},error:authError}=await supabaseClient.auth.getUser();
-if(authError||!user){
- showMessage("Please log in first.",true);
- return;
-}
- const title=$("assignmentTitle").value.trim();
- const instructions=$("assignmentInstructions").value.trim();
- if(!title||!instructions){showMessage("Enter an assignment title and instructions.",true);return;}
- try{
-  await addDoc(collection(db,"users",user.uid,"assignments"),{
-   title,level:$("assignmentLevel").value,subject:$("assignmentSubject").value,
-   instructions,dueDate:$("assignmentDueDate").value,createdAt:serverTimestamp()
-  });
-  $("assignmentTitle").value="";$("assignmentInstructions").value="";$("assignmentDueDate").value="";
-  await loadAssignments();showMessage("Assignment created and saved to your account.");
- }catch(error){showMessage("Could not create assignment: "+error.message,true);}
+ try{const title=$("assignmentTitle").value.trim(),instructions=$("assignmentInstructions").value.trim();if(!title||!instructions)throw new Error("Enter the title and instructions.");
+ const {error}=await supabase.from("assignments").insert({title,instructions,subject:$("assignmentSubject").value.trim(),level:$("assignmentLevel").value.trim(),due_date:$("assignmentDue").value||null,owner_id:currentUser.id,teacher_id:currentUser.id});if(error)throw error;
+ ["assignmentTitle","assignmentSubject","assignmentLevel","assignmentInstructions","assignmentDue"].forEach(id=>$(id).value="");await loadAssignments();message("Assignment created.");}catch(e){message("Could not create assignment: "+e.message,true);}
 });
-
-$("submitHomeworkBtn").addEventListener("click",async()=>{
- const {data:{user},error:authError}=await supabaseClient.auth.getUser();
-
-if(authError||!user){
- showMessage("Please log in first.",true);
- return;
-}
- const assignmentId=$("submissionAssignment").value;
- const answer=$("submissionAnswer").value.trim();
- if(!assignmentId||!answer){showMessage("Choose an assignment and enter your work.",true);return;}
- try{
- const {data:assignment,error:assignmentError}=await supabaseClient
- .from("assignments")
- .select("*")
- .eq("id",assignmentId)
- .single();
-
-if(assignmentError||!assignment){
- showMessage("That assignment could not be found.",true);
- return;
-}
-  if(!assignmentSnap.exists()){showMessage("That assignment could not be found.",true);return;}
- 
- const {error:submissionError}=await supabaseClient
- .from("submissions")
- .insert({
-  assignment_id:assignmentId,
-  assignment_title:assignment.title||"Assignment",
-  answer:answer,
-  student_id:user.id,
-  student_name:$("profileName").textContent||"Learner",
-  student_email:user.email||"",
-  classroom_id:assignment.classroom_id,
-  submitted_at:new Date().toISOString(),
-  reviewed:false
- });
-
-if(submissionError) throw submissionError;
-  $("submissionAnswer").value="";await loadMySubmissions();await loadSubmissionsForTeacher();
-  showMessage("Homework submitted successfully.");
- }catch(error){showMessage("Could not submit homework: "+error.message,true);}
+$("submitWorkBtn").addEventListener("click",async()=>{
+ try{const assignmentId=$("submissionAssignment").value,answer=$("submissionAnswer").value.trim();if(!assignmentId||!answer)throw new Error("Choose an assignment and enter your work.");
+ const a=assignmentCache.find(x=>x.id===assignmentId);const {error}=await supabase.from("submissions").insert({assignment_id:assignmentId,student_id:currentUser.id,answer,assignment_title:a?.title||"Homework",student_name:currentProfile?.name||currentProfile?.full_name||"Learner",student_email:currentUser.email||"",classroom_id:a?.classroom_id||null,submitted_at:new Date().toISOString(),reviewed:false});if(error)throw error;
+ $("submissionAnswer").value="";await loadMySubmissions();message("Homework submitted.");}catch(e){message("Could not submit homework: "+e.message,true);}
 });
-
-// Level 26: role-based student and teacher dashboard.
-function setupTeacherPlanOptions(){
- const levelSelect=$("teacherPlanLevel");
- const subjectSelect=$("teacherPlanSubject");
- if(levelSelect.options.length===0){
-  levels.forEach(level=>{const option=document.createElement("option");option.value=level;option.textContent=level;levelSelect.appendChild(option);});
- }
- if(subjectSelect.options.length===0){
-  subjects.filter(subject=>subject!=="General").forEach(subject=>{const option=document.createElement("option");option.value=subject;option.textContent=subject;subjectSelect.appendChild(option);});
- }
+async function loadMySubmissions(){
+ const box=$("mySubmissions");box.textContent="Loading...";
+ try{const {data,error}=await supabase.from("submissions").select("*").eq("student_id",currentUser.id).order("submitted_at",{ascending:false});if(error)throw error;
+ box.innerHTML="";(data||[]).forEach(x=>{const c=document.createElement("article");c.className="card";c.innerHTML=`<h3>${esc(x.assignment_title||"Homework")}</h3><p>${esc(x.answer)}</p><p class="muted">${x.reviewed?"Reviewed":"Awaiting review"} · ${esc(dateText(x.submitted_at))}</p>${x.reviewed?`<p><b>Mark:</b> ${esc(x.mark||x.marks||"Not given")}</p><p><b>Feedback:</b> ${esc(x.feedback||"No feedback")}</p>`:""}`;box.appendChild(c);});
+ if(!(data||[]).length)box.textContent="You have not submitted homework yet.";
+ }catch(e){box.textContent="Could not load your submissions: "+e.message;}
+}
+async function loadTeacherSubmissions(){
+ const box=$("teacherSubmissions");box.textContent="Loading learner work...";
+ try{const {data,error}=await supabase.from("submissions").select("*").order("submitted_at",{ascending:false});if(error)throw error;
+ box.innerHTML="";(data||[]).forEach(x=>{const c=document.createElement("article");c.className="card";const title=document.createElement("h3");title.textContent=x.assignment_title||"Homework";const who=document.createElement("p");who.textContent=`${x.student_name||"Learner"} (${x.student_email||""})`;const answer=document.createElement("p");answer.textContent=x.answer||"";const mark=document.createElement("input");mark.placeholder="Mark, e.g. 8/10";mark.value=x.mark||"";const feedback=document.createElement("textarea");feedback.placeholder="Feedback";feedback.value=x.feedback||"";const btn=document.createElement("button");btn.textContent="Save review";btn.onclick=async()=>{try{if(!mark.value.trim()||!feedback.value.trim())throw new Error("Enter a mark and feedback.");const {error}=await supabase.from("submissions").update({mark:mark.value.trim(),feedback:feedback.value.trim(),reviewed:true,reviewed_by:currentUser.id,reviewed_at:new Date().toISOString()}).eq("id",x.id);if(error)throw error;message("Review saved.");await loadTeacherSubmissions();}catch(e){message("Could not save review: "+e.message,true);}};c.append(title,who,answer,mark,feedback,btn);box.appendChild(c);});
+ if(!(data||[]).length)box.textContent="No learner submissions yet.";
+ }catch(e){box.textContent="Could not load teacher submissions: "+e.message;}
 }
 
-function showRolePanel(role){
- const teacher=role==="teacher";
- $("teacherRolePanel").classList.toggle("hidden",!teacher);
- $("studentRolePanel").classList.toggle("hidden",teacher);
-}
-
-async function loadTeacherPlans(){
- const {data:{user},error:authError}=await supabaseClient.auth.getUser();
- if(authError||!user)return;
-
- const box=$("teacherPlansList");
- box.textContent="Loading your teaching plans...";
-
- try{
-  const {data:plans,error}=await supabaseClient
-   .from("teacher_plans")
-   .select("*")
-   .eq("owner_id",user.id);
-
-  if(error)throw error;
-
-  box.textContent="";
-
-  if(!plans||plans.length===0){
-   box.textContent="No teaching plans saved yet.";
-   return;
-  }
-
-  plans.forEach(data=>{
-   const card=document.createElement("div");
-   card.className="history-item";
-
-   const heading=document.createElement("strong");
-   heading.textContent=data.title||"Untitled plan";
-
-   const meta=document.createElement("p");
-   meta.textContent=(data.level||"")+" • "+(data.subjects||"");
-
-   const notes=document.createElement("p");
-   notes.textContent=data.notes||"No notes added.";
-
-   card.append(heading,meta,notes);
-   box.appendChild(card);
-  });
-
- }catch(error){
-  box.textContent="Could not load plans: "+error.message;
- }
-}
-$("accountRole").addEventListener("change",()=>showRolePanel($("accountRole").value));
-$("saveRoleBtn").addEventListener("click",async()=>{
-const {data:{user},error:authError}=await supabaseClient.auth.getUser();
-
-if(authError||!user){
- showMessage("Please log in first.",true);
- return;
-}
- try{
-  const role=$("accountRole").value;
- const {error:roleError}=await supabaseClient
- .from("profiles")
- .upsert({
-  id:user.id,
-  role:role
- });
-
-if(roleError)throw roleError;
-  showRolePanel(role);
-  showAssignmentPanels(role);
-  await loadSharedClassrooms();
-  if(role==="teacher"){await loadTeacherPlans();await loadAssignments();await loadSubmissionsForTeacher();}
-  else{await loadAssignments();await loadMySubmissions();}
-  showMessage("Your account role has been saved.");
- }catch(error){showMessage("Could not save your role: "+error.message,true);}
-});
-
-$("studentLessonsBtn").addEventListener("click",()=>$("lessonHub").scrollIntoView({behavior:"smooth",block:"start"}));
-$("saveTeacherPlanBtn").addEventListener("click",async()=>{
-const {data:{user},error:authError}=await supabaseClient.auth.getUser();
-
-if(authError||!user){
- showMessage("Please log in first.",true);
- return;
-}
- const title=$("teacherPlanTitle").value.trim();
- const notes=$("teacherPlanNotes").value.trim();
- if(!title){showMessage("Enter a lesson or activity title.",true);return;}
- try{
-  const {error:planError}=await supabaseClient
- .from("teacher_plans")
- .insert({
-  owner_id:user.id,
-  title:title,
-  level:$("teacherPlanLevel").value,
-  subjects:$("teacherPlanSubject").value,
-  notes:notes
- });
-
-if(planError)throw planError;
-  $("teacherPlanTitle").value="";$("teacherPlanNotes").value="";
-  await loadTeacherPlans();showMessage("Teaching plan saved to your account.");
- }catch(error){showMessage("Could not save teaching plan: "+error.message,true);}
-});
-
-// SAFE RESOURCE FILTER
-const resourceFilter = $("resourceFilter");
-
-if(resourceFilter){
- resourceFilter.addEventListener("change",()=>{
-  const chosen=resourceFilter.value;
-
-  document.querySelectorAll(".resource-card").forEach(card=>{
-   const categories=(card.dataset.category||"").split(" ");
-
-   card.style.display=
-    (chosen==="All"||categories.includes(chosen))
-    ?"block":"none";
-  });
- }
- );
-}
-// Dashboard shortcuts: each button opens its matching section.
-function openSection(sectionId){
- const section=$(sectionId);
- if(section){
-  section.scrollIntoView({behavior:"smooth",block:"start"});
-  section.setAttribute("tabindex","-1");
-  section.focus({preventScroll:true});
- }
-}
-
-$("lessonsShortcut")?.addEventListener("click",()=>openSection("lessonHub"));
-$("globalLibraryShortcut")?.addEventListener("click",()=>openSection("globalLibrary"));
-$("onlineLessonsShortcut")?.addEventListener("click",()=>{
- openSection("onlineLessonsPanel");
- renderGlobalOnlineLessons();
-});
-
-const lessons = [
-{
- id:"nursery-colours",level:levels[0],subject:"General",
- title:"Learning Basic Colours",
- content:["Colours help us describe objects around us.","Examples include red, blue, yellow and green.","We can identify colours in our classroom and at home."],
- questions:[
- {text:"Which one is a colour?",options:["Red","Chair","Book"],answer:0},
- {text:"What colour is a clear daytime sky often?",options:["Blue","Black","Pink"],answer:0},
- {text:"Which one is a colour?",options:["Table","Green","Pencil"],answer:1}
- ]},
-{
- id:"math-place-value",level:levels[1],subject:"Mathematics",
- title:"Place Value",
- content:["Place value tells us the value of a digit according to its position.","In 352, 3 represents 300, 5 represents 50 and 2 represents 2.","The positions are hundreds, tens and units."],
- questions:[
- {text:"What is the value of 5 in 352?",options:["5","50","500"],answer:1},
- {text:"What is the value of 3 in 352?",options:["300","30","3"],answer:0},
- {text:"Which digit is in the units position?",options:["3","5","2"],answer:2}
- ]},
-{
- id:"math-addition",level:levels[1],subject:"Mathematics",
- title:"Addition",
- content:["Addition means putting numbers together.","The plus sign (+) is used for addition.","For example, 4 + 3 = 7."],
- questions:[
- {text:"What is 4 + 3?",options:["6","7","8"],answer:1},
- {text:"What is 5 + 5?",options:["10","11","9"],answer:0},
- {text:"Which sign means addition?",options:["−","+","÷"],answer:1}
- ]},
-{
- id:"math-multiplication",level:levels[1],subject:"Mathematics",
- title:"Multiplication",
- content:["Multiplication is repeated addition.","For example, 3 × 2 means 3 groups of 2.","3 × 2 = 6."],
- questions:[
- {text:"What is 3 × 2?",options:["5","6","8"],answer:1},
- {text:"What is 4 × 3?",options:["7","10","12"],answer:2},
- {text:"Multiplication can be understood as...",options:["Repeated addition","Subtraction only","Division only"],answer:0}
- ]},
-{
- id:"science-matter",level:levels[1],subject:"Science",
- title:"States of Matter",
- content:["Matter is anything that has mass and occupies space.","The three common states are solid, liquid and gas.","Ice is a solid, water is a liquid and water vapour is a gas."],
- questions:[
- {text:"Which is a solid?",options:["Ice","Steam","Air"],answer:0},
- {text:"Which state takes the shape of its container but has a fixed volume?",options:["Solid","Liquid","Gas"],answer:1},
- {text:"Water vapour is a...",options:["Solid","Liquid","Gas"],answer:2}
- ]},
-{
- id:"science-water",level:levels[1],subject:"Science",
- title:"The Water Cycle",
- content:["The water cycle describes how water moves around the Earth.","The Sun heats water and causes evaporation.","Water vapour cools and condenses to form clouds. Water returns as precipitation."],
- questions:[
- {text:"What provides energy for evaporation?",options:["The Sun","The Moon","Rocks"],answer:0},
- {text:"What forms when water vapour condenses?",options:["Clouds","Sand","Soil"],answer:0},
- {text:"Rain is a form of...",options:["Precipitation","Evaporation","Melting"],answer:0}
- ]},
-{
- id:"english-nouns",level:levels[1],subject:"English",
- title:"Parts of Speech: Nouns",
- content:["A noun names a person, place, animal or thing.","Examples include teacher, Kigali, cow and book.","Nouns can be common or proper."],
- questions:[
- {text:"Which word is a noun?",options:["Run","Teacher","Quickly"],answer:1},
- {text:"Which is a place?",options:["Kigali","Eat","Blue"],answer:0},
- {text:"A noun names a...",options:["Person, place, animal or thing","Sound only","Colour only"],answer:0}
- ]},
-{
- id:"english-adjectives",level:levels[1],subject:"English",
- title:"Adjectives",
- content:["An adjective describes a noun.","Examples include tall, beautiful, clever and small.","In 'a red ball', red is an adjective."],
- questions:[
- {text:"Which is an adjective?",options:["Run","Beautiful","School"],answer:1},
- {text:"In 'a tall tree', which word describes the tree?",options:["A","Tall","Tree"],answer:1},
- {text:"Adjectives describe...",options:["Nouns","Only numbers","Only verbs"],answer:0}
- ]},
-{
- id:"biology-living-things",level:levels[2],subject:"Biology",
- title:"Characteristics of Living Things",
- content:["Biology is the study of living organisms.","Living things carry out life processes including movement, respiration, sensitivity, growth, reproduction, excretion and nutrition.","Plants, animals and microorganisms are examples of living organisms."],
- questions:[
- {text:"What does Biology study?",options:["Living organisms","Rocks only","Machines"],answer:0},
- {text:"Which is a life process?",options:["Rusting","Respiration","Melting"],answer:1},
- {text:"Which is a living organism?",options:["A stone","A chair","A plant"],answer:2}
- ]},
-{
- id:"biology-photosynthesis",level:levels[2],subject:"Biology",
- title:"Photosynthesis",
- content:["Photosynthesis is the process by which green plants make food using light energy.","Plants use carbon dioxide and water to produce glucose and release oxygen.","Chlorophyll in green leaves absorbs light energy."],
- questions:[
- {text:"Where does photosynthesis mainly take place?",options:["Green leaves","Roots only","Flowers only"],answer:0},
- {text:"Which gas do plants take in for photosynthesis?",options:["Oxygen","Carbon dioxide","Nitrogen"],answer:1},
- {text:"Which substance absorbs light energy?",options:["Chlorophyll","Soil","Water vapour"],answer:0}
- ]},
-{
- id:"physics-measurement",level:levels[2],subject:"Physics",
- title:"Measurement in Physics",
- content:["Physics is the study of matter, energy and how they interact.","Measurement helps us describe physical quantities accurately.","Length is measured in metres, mass in kilograms and time in seconds."],
- questions:[
- {text:"What is the SI unit of length?",options:["Kilogram","Metre","Second"],answer:1},
- {text:"What is the SI unit of mass?",options:["Kilogram","Metre","Litre"],answer:0},
- {text:"What is the SI unit of time?",options:["Second","Kilogram","Newton"],answer:0}
- ]},
-{
- id:"physics-forces",level:levels[2],subject:"Physics",
- title:"Introduction to Forces",
- content:["A force is a push or pull acting on an object.","Forces can change an object's movement, direction or shape.","The SI unit of force is the newton (N)."],
- questions:[
- {text:"What is a force?",options:["A push or pull","A type of plant","A unit of time"],answer:0},
- {text:"What is the SI unit of force?",options:["Metre","Newton","Kilogram"],answer:1},
- {text:"A force can change an object's...",options:["Movement","Name only","Colour always"],answer:0}
- ]},
-{
- id:"chemistry-intro",level:levels[2],subject:"Chemistry",
- title:"Introduction to Chemistry",
- content:["Chemistry is the study of matter and its changes.","Matter is made of particles such as atoms and molecules.","Elements are pure substances made of one type of atom."],
- questions:[
- {text:"What does Chemistry study?",options:["Matter and its changes","Only planets","Only animals"],answer:0},
- {text:"What is an element made of?",options:["One type of atom","Many machines","Only water"],answer:0},
- {text:"Which is a state of matter?",options:["Solid","Sound","Light"],answer:0}
- ]},
-{
- id:"geography-maps",level:levels[2],subject:"Geography",
- title:"Introduction to Map Skills",
- content:["A map is a drawing of an area as seen from above.","Maps use symbols to represent real features.","A map key explains the symbols used on a map."],
- questions:[
- {text:"What does a map represent?",options:["An area of the Earth","A song","A story only"],answer:0},
- {text:"What explains map symbols?",options:["A map key","A ruler only","A title only"],answer:0},
- {text:"Which direction is usually at the top of a map?",options:["North","South","West"],answer:0}
- ]},
-{
- id:"history-intro",level:levels[2],subject:"History",
- title:"Introduction to History",
- content:["History is the study of past events.","Historians use evidence such as documents, objects and oral accounts.","Historical sources help us understand how people lived in the past."],
- questions:[
- {text:"What does History study?",options:["Past events","Future weather","Only mathematics"],answer:0},
- {text:"Who studies history?",options:["Historians","Pilots only","Doctors only"],answer:0},
- {text:"Which can be a historical source?",options:["An old document","A new cloud","A shadow"],answer:0}
- ]},
-{
- id:"ict-computers",level:levels[2],subject:"ICT",
- title:"Introduction to Computers",
- content:["A computer is an electronic device that processes data.","Input devices send information to a computer.","A keyboard and mouse are examples of input devices."],
- questions:[
- {text:"What is a computer?",options:["An electronic device","A type of tree","A food"],answer:0},
- {text:"Which is an input device?",options:["Keyboard","Monitor","Speaker"],answer:0},
- {text:"What does ICT stand for?",options:["Information and Communication Technology","International Computer Table","Internal Control Tool"],answer:0}
- ]},
-{
- id:"chemistry-atoms",level:levels[3],subject:"Chemistry",
- title:"Atoms and Elements",
- content:["An atom is the basic unit of an element.","Atoms contain protons, neutrons and electrons.","The atomic number is the number of protons in an atom's nucleus."],
- questions:[
- {text:"What is the basic unit of an element?",options:["Atom","Cell","Tissue"],answer:0},
- {text:"Which particle has a positive charge?",options:["Proton","Electron","Neutron"],answer:0},
- {text:"Atomic number equals the number of...",options:["Protons","Neutrons only","Shells"],answer:0}
- ]},
-{
- id:"biology-cells",level:levels[3],subject:"Biology",
- title:"Cell Structure",
- content:["The cell is the basic structural and functional unit of life.","Many cells have a cell membrane, cytoplasm and nucleus.","Plant cells also have a cell wall and chloroplasts."],
- questions:[
- {text:"What is the basic unit of life?",options:["Cell","Organ","System"],answer:0},
- {text:"Which structure controls many cell activities?",options:["Nucleus","Cell wall","Vacuole only"],answer:0},
- {text:"Which structure is found in plant cells?",options:["Cell wall","Wheels","Metal plates"],answer:0}
- ]},
-{
- id:"ict-safety",level:levels[4],subject:"ICT",
- title:"Digital Safety",
- content:["Digital safety means using technology responsibly and carefully.","Keep passwords private and use strong, unique passwords.","Think carefully before sharing personal information online."],
- questions:[
- {text:"Should you share your password publicly?",options:["Yes","No","Always"],answer:1},
- {text:"What should you do with suspicious messages?",options:["Be careful and report them","Share them with everyone","Open every attachment"],answer:0},
- {text:"Digital safety helps protect...",options:["Personal information","Only furniture","Only paper"],answer:0}
- ]},
-{
- id:"entrepreneurship-business",level:levels[4],subject:"Entrepreneurship",
- title:"Introduction to Entrepreneurship",
- content:["Entrepreneurship involves identifying opportunities and organising resources to provide goods or services.","An entrepreneur plans and manages a business activity.","A business plan helps organise business goals and activities."],
- questions:[
- {text:"Who starts and manages a business?",options:["Entrepreneur","Passenger","Spectator"],answer:0},
- {text:"What helps organise business activities?",options:["Business plan","Weather report","Map only"],answer:0},
- {text:"A business can provide...",options:["Goods or services","Only dreams","Only games"],answer:0}
- ]},
-{
- id:"agriculture-soil",level:levels[4],subject:"Agriculture",
- title:"Soil and Crop Production",
- content:["Soil supports plant growth and supplies water and nutrients.","Good soil management helps maintain soil fertility.","Farmers can reduce soil erosion through suitable conservation practices."],
- questions:[
- {text:"What does soil help plants obtain?",options:["Water and nutrients","Electricity only","Plastic"],answer:0},
- {text:"Why conserve soil?",options:["To reduce erosion","To remove all plants","To increase waste"],answer:0},
- {text:"Which is a soil conservation method?",options:["Terracing","Burning all vegetation","Leaving bare slopes"],answer:0}
- ]},
-{
- id:"higher-research",level:levels[5],subject:"General",
- title:"Introduction to Research Skills",
- content:["Research is a systematic process of investigating a question or problem.","Reliable sources provide evidence that can be checked.","A good research question is clear and focused."],
- questions:[
- {text:"What is research?",options:["Systematic investigation","Guessing only","Copying without checking"],answer:0},
- {text:"What should reliable sources provide?",options:["Checkable evidence","Rumours only","Unclear claims"],answer:0},
- {text:"A good research question should be...",options:["Clear and focused","Impossible to understand","Unrelated"],answer:0}
- ]},
-{
- id:"adult-financial-literacy",level:levels[6],subject:"General",
- title:"Basic Financial Literacy",
- content:["Financial literacy helps people make informed decisions about money.","A budget compares expected income and expenses.","Saving means setting aside money for future needs."],
- questions:[
- {text:"What is a budget?",options:["A plan for income and expenses","A type of vehicle","A school subject only"],answer:0},
- {text:"What does saving mean?",options:["Setting money aside","Spending everything","Borrowing always"],answer:0},
- {text:"Why plan expenses?",options:["To manage money responsibly","To forget costs","To avoid planning"],answer:0}
- ]}
-];
-
-function populateSubjects(){
- const options=subjects.map(s=>`<option value="${s}">${s}</option>`).join("");
- $("subject").innerHTML=options;
- $("lessonSubjectFilter").innerHTML='<option value="All">All Subjects</option>'+options;
- $("historyFilter").innerHTML='<option value="All">All Subjects</option>'+options;
-}
-populateSubjects();
-
-function renderLessons(){
- const search=$("lessonSearch").value.toLowerCase().trim();
- const level=$("levelFilter").value;
- const subject=$("lessonSubjectFilter").value;
- const results=lessons.filter(l=>
-  (level==="All"||l.level===level)&&
-  (subject==="All"||l.subject===subject)&&
-  (l.title.toLowerCase().includes(search)||
-   l.subject.toLowerCase().includes(search)||
-   l.content.join(" ").toLowerCase().includes(search))
- );
- $("lessonCount").textContent=results.length+" lesson(s) found. "+lessons.length+" lessons are currently available.";
- $("lessonList").textContent="";
- results.forEach(l=>{
-  const card=document.createElement("div");
-  card.className="lesson-card";
-  const title=document.createElement("h3");
-  title.textContent=l.title;
-  const info=document.createElement("p");
-  info.textContent=l.subject+" | "+l.level;
-  const button=document.createElement("button");
-  button.textContent="Open Lesson";
-  button.addEventListener("click",()=>openLesson(l.id));
-  card.append(title,info,button);
-  $("lessonList").appendChild(card);
- });
- if(results.length===0)$("lessonList").textContent="No lessons match your search.";
-}
-$("lessonSearch").addEventListener("input",renderLessons);
-$("levelFilter").addEventListener("change",renderLessons);
-$("lessonSubjectFilter").addEventListener("change",renderLessons);
-
-function openLesson(id){
- const lesson=lessons.find(l=>l.id===id);
- if(!lesson)return;
- const box=$("lessonViewer");
- box.textContent="";
- const title=document.createElement("h3");
- title.textContent=lesson.title;
- const details=document.createElement("p");
- details.textContent=lesson.subject+" | "+lesson.level;
- const content=document.createElement("div");
- content.className="lesson-content";
- lesson.content.forEach(line=>{
-  const p=document.createElement("p");
-  p.textContent=line;
-  content.appendChild(p);
- });
- box.append(title,details,content);
- const quizTitle=document.createElement("h3");
- quizTitle.textContent="Lesson Quiz";
- box.appendChild(quizTitle);
- const form=document.createElement("div");
- lesson.questions.forEach((q,i)=>{
-  const group=document.createElement("div");
-  const p=document.createElement("p");
-  p.textContent=(i+1)+". "+q.text;
-  group.appendChild(p);
-  q.options.forEach((option,j)=>{
-   const label=document.createElement("label");
-   label.style.display="block";
-   const radio=document.createElement("input");
-   radio.type="radio";
-   radio.name="quiz"+i;
-   radio.value=j;
-   radio.style.width="auto";
-   label.append(radio,document.createTextNode(" "+option));
-   group.appendChild(label);
-  });
-  form.appendChild(group);
- });
- const result=document.createElement("p");
- const submit=document.createElement("button");
- submit.textContent="Submit Quiz";
- submit.addEventListener("click",async()=>{
-  let score=0;
-  let answered=0;
-  lesson.questions.forEach((q,i)=>{
-   const selected=form.querySelector('input[name="quiz'+i+'"]:checked');
-   if(selected){
-    answered++;
-    if(Number(selected.value)===q.answer)score++;
-   }
-  });
-  if(answered!==lesson.questions.length){
-   result.textContent="Please answer all questions before submitting.";
-   return;
-  }
-  result.textContent="Your score: "+score+" out of "+lesson.questions.length+".";
-  if(score>=2){
-   result.textContent+=" Well done! You passed this lesson.";
-   await markLessonComplete(lesson.id);
-  }else{
-   result.textContent+=" Review the lesson and try again.";
-  }
- });
- box.append(form,submit,result);
- box.scrollIntoView({behavior:"smooth",block:"start"});
-}
-
-
-
-
-async function loadCompletedLessons(user){
-  completedLessons=new Set();
-  completedLessonDates=new Map();
-
-  if(!user)return;
-
-  try{
-    const {data:lessons,error}=await supabaseClient
-      .from("completed_lessons")
-      .select("*")
-      .eq("user_id",user.id);
-
-    if(error)throw error;
-
-    (lessons||[]).forEach(d=>{
-      completedLessons.add(d.lesson_id);
-      completedLessonDates.set(d.lesson_id,d.completed_at||null);
-    });
-
-    renderCertificates();
-
-  }catch(error){
-    showMessage("Could not load completed lessons: "+error.message,true);
-  }
-}
-
-
-function makeCertificateId(lessonId){
- const userId=supabaseClient.auth.currentUser?.id||"STUDENT";
- const safeUser=userId.replace(/[^A-Za-z0-9]/g,"").slice(0,8).toUpperCase()||"STUDENT";
- const safeLesson=String(lessonId).replace(/[^A-Za-z0-9]/g,"").slice(0,10).toUpperCase()||"LESSON";
- return "HAI-"+safeUser+"-"+safeLesson;
-}
-
-function renderCertificates(){
- const box=$("certificateList");
- if(!box)return;
- box.textContent="";
-
- const earned=lessons.filter(lesson=>completedLessons.has(lesson.id));
- if(!earned.length){
-  box.textContent="No certificates earned yet. Complete and pass a lesson quiz to earn your first certificate.";
-  return;
- }
-
- const actions=document.createElement("div");
- actions.className="certificate-actions";
- const printButton=document.createElement("button");
- printButton.textContent="Print / Save All Certificates";
- printButton.className="download";
- printButton.addEventListener("click",()=>{
-  window.print();
- });
- const printHelp=document.createElement("p");
- printHelp.className="small-note";
- printHelp.textContent="To save a PDF, choose “Save as PDF” in your browser's print destination.";
- actions.append(printButton,printHelp);
- box.appendChild(actions);
-
- earned.forEach((lesson)=>{
-  const certificate=document.createElement("article");
-  certificate.className="certificate";
-
-  const brand=document.createElement("div");
-  brand.className="certificate-brand";
-  brand.textContent="HAI";
-
-  const organisation=document.createElement("p");
-  organisation.textContent="HAKORIMANA AI • RWANDA LEARNING HUB";
-
-  const heading=document.createElement("h2");
-  heading.textContent="CERTIFICATE OF COMPLETION";
-
-  const intro=document.createElement("p");
-  intro.textContent="This certificate is proudly presented to";
-
-  const student=document.createElement("div");
-  student.className="certificate-name";
-  student.textContent=$("profileName").textContent||"Student";
-
-  const statement=document.createElement("p");
-  statement.textContent="for successfully completing the lesson";
-
-  const lessonTitle=document.createElement("h3");
-  lessonTitle.className="certificate-course";
-  lessonTitle.textContent=lesson.title;
-
-  const details=document.createElement("p");
-  details.className="certificate-meta";
-  details.textContent="Subject: "+lesson.subject+" | Education level: "+lesson.level;
-
-  const date=document.createElement("p");
-  date.textContent="Date of completion: "+formatDate(completedLessonDates.get(lesson.id));
-
-  const serial=document.createElement("p");
-  serial.className="certificate-id";
-  serial.textContent="Certificate ID: "+makeCertificateId(lesson.id);
-
-  const footer=document.createElement("div");
-  footer.className="certificate-footer";
-  footer.textContent="HAKORIMANA AI Rwanda Learning Hub • Learning, Knowledge and Educational Support";
-
-  certificate.append(brand,organisation,heading,intro,student,statement,lessonTitle,details,date,serial,footer);
-  box.appendChild(certificate);
- });
-}
-
-function formatDate(value){
- if(!value)return "Date not available";
- try{
-  const d=value.toDate?value.toDate():new Date(value);
-  return d.toLocaleString();
- }catch{return "Date not available";}
-}
-function dateValue(value){
- if(!value)return 0;
- try{return (value.toDate?value.toDate():new Date(value)).getTime()||0;}
- catch{return 0;}
-}
-
-// Level 29: personal progress reporting for the currently signed-in account.
-let latestProgressReport = null;
-
-function numericMark(mark){
- if(mark===undefined||mark===null)return null;
- const match=String(mark).trim().match(/-?\d+(?:\.\d+)?/);
- return match?Number(match[0]):null;
-}
-
-async function loadProgressReport(){
- const user=auth.currentUser;
- if(!user){showMessage("Please log in to view your progress report.",true);return;}
- const subjectBox=$("reportSubjects");
- const feedbackBox=$("reportFeedback");
- subjectBox.textContent="Loading your progress report...";
- feedbackBox.textContent="Loading homework reviews...";
- try{
-  const [submissionSnap,lessonSnap]=await Promise.all([
-   getDocs(collection(db,"users",user.uid,"submissions")),
-   getDocs(userLessons(user.uid))
-  ]);
-  const submissions=[];
-  submissionSnap.forEach(d=>submissions.push({id:d.id,...d.data()}));
-  submissions.sort((a,b)=>dateValue(b.submittedAt)-dateValue(a.submittedAt));
-  const reviewed=submissions.filter(x=>x.reviewed);
-  const pending=submissions.length-reviewed.length;
-  const completed=lessonSnap.size;
-  const numericMarks=reviewed.map(x=>numericMark(x.mark)).filter(x=>x!==null);
-  const averageMark=numericMarks.length?Math.round((numericMarks.reduce((a,b)=>a+b,0)/numericMarks.length)*100)/100:null;
-  $("reportLessons").textContent=completed;
-  $("reportSubmitted").textContent=submissions.length;
-  $("reportReviewed").textContent=reviewed.length;
-  $("reportPending").textContent=pending;
-  const averageLine=document.createElement("p");
-  averageLine.textContent="Average of numeric marks entered: "+(averageMark===null?"Not available":averageMark);
-
-  const bySubject={};
-  submissions.forEach(item=>{
-   const subject=item.subject||"Not specified";
-   bySubject[subject]=(bySubject[subject]||0)+1;
-  });
-  subjectBox.textContent="";
-  subjectBox.appendChild(averageLine);
-  const names=Object.keys(bySubject).sort();
-  if(!names.length){subjectBox.textContent="No homework submissions to group by subject yet.";}
-  names.forEach(name=>{
-   const row=document.createElement("p");
-   row.textContent=name+": "+bySubject[name]+" submission(s)";
-   subjectBox.appendChild(row);
-  });
-
-  feedbackBox.textContent="";
-  if(!submissions.length){feedbackBox.textContent="No homework submissions recorded yet.";}
-  submissions.forEach(item=>{
-   const card=document.createElement("article");card.className="assignment-card";
-   const heading=document.createElement("h3");heading.textContent=item.assignmentTitle||"Homework submission";
-   const status=document.createElement("p");status.textContent=item.reviewed?"Status: Reviewed":"Status: Awaiting review";
-   const subject=document.createElement("p");subject.textContent="Subject: "+(item.subject||"Not specified");
-   const mark=document.createElement("p");mark.textContent="Mark: "+(item.reviewed?(item.mark??"Not given"):"Not available yet");
-   const feedback=document.createElement("p");feedback.textContent="Teacher feedback: "+(item.reviewed?(item.feedback||"No feedback provided") : "Not available until reviewed.");
-   card.append(heading,status,subject,mark,feedback);feedbackBox.appendChild(card);
-  });
-  latestProgressReport={name:$("profileName").textContent||"Learner",email:user.email||"",generatedAt:new Date().toLocaleString(),completedLessons:completed,totalSubmissions:submissions.length,reviewed:reviewed.length,pending,averageMark,bySubject,submissions};
-  showMessage("Your personal progress report has been updated.");
- }catch(error){
-  subjectBox.textContent="Could not load progress report: "+error.message;
-  feedbackBox.textContent="Please check your connection and try again.";
-  showMessage("Progress report error: "+error.message,true);
- }
-}
-
-$("refreshReportBtn").addEventListener("click",loadProgressReport);
-$("downloadReportBtn").addEventListener("click",()=>{
- if(!latestProgressReport){showMessage("Refresh your progress report before downloading it.",true);return;}
- const r=latestProgressReport;
- const lines=[
-  "HAKORIMANA AI — PERSONAL PROGRESS REPORT",
-  "Learner: "+r.name,
-  "Email: "+r.email,
-  "Generated: "+r.generatedAt,
-  "Lessons completed: "+r.completedLessons,
-  "Homework submitted: "+r.totalSubmissions,
-  "Reviewed: "+r.reviewed,
-  "Awaiting review: "+r.pending,
-  "Average of numeric marks: "+(r.averageMark===null?"Not available":r.averageMark),
-  "",
-  "SUBMISSIONS AND FEEDBACK"
- ];
- r.submissions.forEach((item,index)=>{
-  lines.push((index+1)+". "+(item.assignmentTitle||"Homework submission"));
-  lines.push("Subject: "+(item.subject||"Not specified"));
-  lines.push("Status: "+(item.reviewed?"Reviewed":"Awaiting review"));
-  lines.push("Mark: "+(item.reviewed?(item.mark??"Not given"):"Not available"));
-  lines.push("Feedback: "+(item.reviewed?(item.feedback||"No feedback provided"):"Not available until reviewed."));
-  lines.push("Submitted work: "+(item.answer||""));
-  lines.push("");
- });
- lines.push("PRIVACY: This report includes records from this signed-in account only.");
- const blob=new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"});
- const url=URL.createObjectURL(blob);
- const link=document.createElement("a");link.href=url;link.download="HAKORIMANA_AI_My_Progress_Report.txt";
- document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
- showMessage("Your progress report download has started.");
-});
-
-function renderStatistics(){
- const total=loadedHistory.length;
- $("totalCount").textContent=total;
- $("generalCount").textContent=loadedHistory.filter(x=>x.subject==="General").length;
- $("mathCount").textContent=loadedHistory.filter(x=>x.subject==="Mathematics").length;
- $("scienceCount").textContent=loadedHistory.filter(x=>x.subject==="Science").length;
- $("englishCount").textContent=loadedHistory.filter(x=>x.subject==="English").length;
- renderRecentHistory();
- renderLearningProgress();
- renderDailyGoal();
- renderAchievements();
-}
-
-function renderRecentHistory(){
- const box=$("recentHistory");
- box.textContent="";
- const recent=[...loadedHistory].sort((a,b)=>dateValue(b.createdAt)-dateValue(a.createdAt)).slice(0,5);
- if(!recent.length){box.textContent="No saved conversations yet.";return;}
- recent.forEach((item,i)=>{
-  const div=document.createElement("div");
-  div.className="history-item";
-  const p=document.createElement("p");
-  p.textContent=(i+1)+". "+item.subject+" — "+item.question;
-  const date=document.createElement("p");
-  date.className="small-note";
-  date.textContent=formatDate(item.createdAt);
-  div.append(p,date);
-  box.appendChild(div);
- });
-}
-
-function renderLearningProgress(){
- const total=loadedHistory.length;
- $("learningTotal").textContent=total;
- const box=$("progressSubjects");
- box.textContent="";
- subjects.forEach((subject,index)=>{
-  const count=loadedHistory.filter(x=>x.subject===subject).length;
-  if(count===0&&subject!=="General")return;
-  const percent=total?Math.round(count/total*100):0;
-  const wrap=document.createElement("div");
-  const label=document.createElement("p");
-  label.textContent=subject+": "+count+" question(s) ("+percent+"%)";
-  const track=document.createElement("div");
-  track.className="progress-track";
-  const fill=document.createElement("div");
-  fill.className="progress-fill";
-  fill.style.width=percent+"%";
-  track.appendChild(fill);
-  wrap.append(label,track);
-  box.appendChild(wrap);
- });
- const active=subjects.filter(s=>loadedHistory.some(x=>x.subject===s));
- $("learningSummary").textContent=total?
-  "You have saved "+total+" learning activities across "+active.length+" subject(s).":
-  "Save your first question to begin tracking your learning activities.";
-}
-
-function renderDailyGoal(){
- const today=new Date();
- const count=loadedHistory.filter(item=>{
-  const d=new Date(dateValue(item.createdAt));
-  return dateValue(item.createdAt)>0&&
-   d.getFullYear()===today.getFullYear()&&
-   d.getMonth()===today.getMonth()&&
-   d.getDate()===today.getDate();
- }).length;
- const target=Math.max(1,Number(currentDailyTarget)||3);
- const percent=Math.min(100,Math.round(count/target*100));
- $("todayCount").textContent=count;
- $("targetDisplay").textContent=target;
- $("dailyTargetInput").value=target;
- $("dailyProgressBar").style.width=percent+"%";
- $("dailyGoalStatus").textContent=count>=target?
-  "Daily target reached! Excellent progress.":
-  percent+"% of your daily target completed. Keep learning at your own pace.";
-}
-
-function renderAchievements(){
- const total=loadedHistory.length;
- const todayCount=Number($("todayCount").textContent)||0;
- $("firstBadge").textContent=total>=1?"Earned! 🏅":"Not yet earned";
- $("fiveBadge").textContent=total>=5?"Earned! ⭐":"Not yet earned";
- $("tenBadge").textContent=total>=10?"Earned! 🏆":"Not yet earned";
- $("dailyBadge").textContent=todayCount>=currentDailyTarget?"Earned! 🎯":"Not yet earned";
- let earned=(total>=1?1:0)+(total>=5?1:0)+(total>=10?1:0)+(todayCount>=currentDailyTarget?1:0);
- $("achievementSummary").textContent="You have earned "+earned+" out of 4 achievements.";
-}
-
-async function loadLearningGoal(user){
- try{
-  const snap=await getDoc(doc(db,"users",user.uid));
-  if(snap.exists()){
-   const data=snap.data();
-   $("learningGoalInput").value=data.learningGoal||"";
-   currentDailyTarget=Number(data.dailyTarget)||3;
-  }
-  renderDailyGoal();
-  renderAchievements();
- }catch(error){
-  showMessage("Could not load learning goal: "+error.message,true);
- }
-}
-
-$("saveGoalBtn").addEventListener("click",async()=>{
- const user=auth.currentUser;
- if(!user){showMessage("Please log in first.",true);return;}
- const goal=$("learningGoalInput").value.trim();
- const target=Number($("dailyTargetInput").value);
- if(!goal){showMessage("Please write your learning goal.",true);return;}
- if(!Number.isInteger(target)||target<1||target>100){
-  showMessage("Choose a daily target between 1 and 100.",true);return;
- }
- try{
-  await setDoc(doc(db,"users",user.uid),{
-   learningGoal:goal,dailyTarget:target,goalUpdatedAt:serverTimestamp()
-  },{merge:true});
-  currentDailyTarget=target;
-  renderDailyGoal();
-  renderAchievements();
-  showMessage("Your learning goal was saved successfully!");
- }catch(error){
-  showMessage("Could not save your goal: "+error.message,true);
- }
-});
-
-function getAnswer(question,subject){
- const q=question.toLowerCase();
- const answers={
-  Mathematics:[
-   ["matrix","A matrix is a rectangular arrangement of numbers in rows and columns."],
-   ["determinant","For a 2 by 2 matrix [[a,b],[c,d]], the determinant is ad − bc."],
-   ["addition","Addition combines numbers. For example, 4 + 3 = 7."]
-  ],
-  Science:[
-   ["oxidation","Oxidation is a chemical process involving the loss of electrons. It often involves oxygen."],
-   ["electronegativity","Electronegativity is the ability of an atom to attract shared electrons in a chemical bond."],
-   ["photosynthesis","Photosynthesis is how green plants use light, water and carbon dioxide to make food and release oxygen."]
-  ],
-  English:[
-   ["noun","A noun names a person, place, animal or thing."],
-   ["verb","A verb expresses an action or state, such as run, write, eat or is."],
-   ["adjective","An adjective describes a noun, for example tall, clever or beautiful."]
-  ],
-  Biology:[
-   ["cell","A cell is the basic structural and functional unit of life."],
-   ["photosynthesis","Photosynthesis is the process by which green plants make food using light energy."],
-   ["respiration","Respiration is the process by which cells release energy from food."]
-  ],
-  Physics:[
-   ["force","A force is a push or pull. Its SI unit is the newton."],
-   ["speed","Speed is the distance travelled per unit of time."],
-   ["energy","Energy is the ability to do work or cause change."]
-  ],
-  Chemistry:[
-   ["atom","An atom is the basic unit of an element."],
-   ["element","An element is a pure substance made of one type of atom."],
-   ["oxidation","Oxidation involves the loss of electrons."]
-  ],
-  Geography:[
-   ["map","A map is a representation of an area. A map key explains its symbols."],
-   ["weather","Weather describes the condition of the atmosphere at a particular time and place."]
-  ],
-  History:[
-   ["history","History is the study of past events using evidence such as documents and objects."]
-  ],
-  ICT:[
-   ["computer","A computer is an electronic device that processes data."],
-   ["internet","The internet is a global network connecting computers and other devices."]
-  ],
-  Entrepreneurship:[
-   ["business plan","A business plan describes business goals and how activities will be organised."]
-  ],
-  Agriculture:[
-   ["soil","Soil supports plant growth and provides water and nutrients."]
-  ]
+function assistantAnswer(q,subject){
+ const bank={
+ Mathematics:[["matrix","A matrix is a rectangular arrangement of numbers in rows and columns."],["fraction","A fraction represents part of a whole. Its numerator is above the line and denominator below."],["area","Area is the amount of surface covered by a 2D shape."],["division","Division is sharing a quantity into equal groups."]],
+ Science:[["photosynthesis","Photosynthesis is the process by which green plants use light, water and carbon dioxide to make food."],["water cycle","The water cycle is the continuous movement of water through evaporation, condensation and precipitation."],["force","A force is a push or pull that can change an object's motion."]],
+ English:[["noun","A noun names a person, place, animal, thing or idea."],["verb","A verb expresses an action or state."],["adjective","An adjective describes a noun or pronoun."]],
+ Biology:[["cell","A cell is the basic structural and functional unit of life."],["respiration","Respiration is the process by which cells release energy from food."]],
+ Physics:[["speed","Speed is distance travelled divided by time taken."],["force","A force is a push or pull."]],
+ Chemistry:[["atom","An atom is the smallest unit of an element that retains its chemical properties."]],
+ Geography:[["weather","Weather is the condition of the atmosphere at a particular place and time."]],
+ ICT:[["computer","A computer is an electronic device that accepts, processes, stores and outputs data."]]
  };
- const list=answers[subject]||[];
- for(const pair of list){
-  if(q.includes(pair[0]))return pair[1];
- }
- return "I can help with "+subject+". Please try asking about a basic topic in this subject. This assistant currently uses prepared educational explanations.";
+ const low=q.toLowerCase();for(const [key,val] of bank[subject]||[]){if(low.includes(key))return val;}
+ return `I can help you study ${subject}. Please include the key topic in your question. This built-in assistant provides prepared explanations; it is not connected to a live AI model.`;
+}
+async function loadChatHistory(){
+ const box=$("chatHistory");box.textContent="Loading saved conversations...";
+ try{const {data,error}=await supabase.from("chat_history").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(50);if(error)throw error;
+ box.innerHTML="";(data||[]).forEach(x=>{const c=document.createElement("article");c.className="card";const q=document.createElement("p");q.textContent="You: "+x.question;const a=document.createElement("p");a.textContent="HAKORIMANA AI: "+x.answer;const date=document.createElement("p");date.className="muted";date.textContent=dateText(x.created_at);const del=document.createElement("button");del.className="danger";del.textContent="Delete";del.onclick=async()=>{try{const {error}=await supabase.from("chat_history").delete().eq("id",x.id).eq("user_id",currentUser.id);if(error)throw error;await loadChatHistory();message("Conversation deleted.");}catch(e){message(e.message,true);}};c.append(q,a,date,del);box.appendChild(c);});
+ if(!(data||[]).length)box.textContent="No saved conversations yet.";
+ }catch(e){box.textContent="Could not load history: "+e.message;}
+}
+$("sendChatBtn").addEventListener("click",async()=>{
+ try{const q=$("chatQuestion").value.trim(),subject=$("chatSubject").value;if(!q)throw new Error("Write a question first.");const answer=assistantAnswer(q,subject);
+ const {error}=await supabase.from("chat_history").insert({user_id:currentUser.id,question:q,answer,subject});if(error)throw error;
+ const b1=document.createElement("div");b1.className="bubble question";b1.textContent="You: "+q;const b2=document.createElement("div");b2.className="bubble answer";b2.textContent="HAKORIMANA AI: "+answer;$("chatBox").append(b1,b2);$("chatQuestion").value="";await loadChatHistory();message("Question and answer saved.");}catch(e){message("Could not save conversation: "+e.message,true);}
+});
+$("clearChatBtn").addEventListener("click",()=>{$("chatBox").textContent="Screen cleared. Saved conversations are still available below.";});
+$("refreshHistoryBtn").addEventListener("click",loadChatHistory);
+
+function randomCode(){return Math.random().toString(36).slice(2,10).toUpperCase();}
+async function loadClassrooms(){
+ const select=$("classSelect");select.innerHTML='<option value="">Loading classrooms...</option>';
+ try{const {data,error}=await supabase.from("classroom_members").select("classroom_id,role").eq("user_id",currentUser.id);if(error)throw error;
+ const ids=(data||[]).map(x=>x.classroom_id);let classes=[];
+ if(ids.length){const r=await supabase.from("classrooms").select("*").in("id",ids);if(r.error)throw r.error;classes=r.data||[];}
+ const {data:owned,error:ownErr}=await supabase.from("classrooms").select("*").eq("teacher_id",currentUser.id);if(ownErr)throw ownErr;
+ for(const c of owned||[])if(!classes.some(x=>x.id===c.id))classes.push(c);
+ select.innerHTML='<option value="">Select a classroom</option>';classes.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.name;select.appendChild(o);});
+ if(classes.length){select.value=classes[0].id;await loadSelectedClass();}else{$("classDetails").textContent="No shared classrooms yet.";$("classAssignments").textContent="";}
+ }catch(e){select.innerHTML='<option value="">Could not load classrooms</option>';message("Classroom loading error: "+e.message,true);}
+}
+async function loadSelectedClass(){
+ const id=$("classSelect").value;if(!id)return;currentClass=null;
+ try{const {data,error}=await supabase.from("classrooms").select("*").eq("id",id).single();if(error)throw error;currentClass=data;
+ const teacher=data.teacher_id===currentUser.id;const memberRole=teacher?"teacher":"student";
+ $("classDetails").textContent=`${data.name} · ${data.subject||""} · ${data.level||""} · Role: ${memberRole}`+(teacher?` · Join code: ${data.join_code||""}`:"");
+ $("classAssignmentTools").classList.toggle("hidden",!teacher);$("classSubmitArea").classList.toggle("hidden",teacher);$("classReviewsArea").classList.toggle("hidden",!teacher);
+ await loadClassAssignments();
+ }catch(e){message("Could not open classroom: "+e.message,true);}
+}
+$("classSelect").addEventListener("change",loadSelectedClass);
+async function loadClassAssignments(){
+ if(!currentClass)return;const {data,error}=await supabase.from("assignments").select("*").eq("classroom_id",currentClass.id).order("created_at",{ascending:false});if(error){$("classAssignments").textContent=error.message;return;}
+ const box=$("classAssignments"),sel=$("classSubmissionSelect");box.innerHTML="";sel.innerHTML='<option value="">Select assignment</option>';
+ (data||[]).forEach(a=>{const c=document.createElement("article");c.className="card";c.innerHTML=`<h3>${esc(a.title)}</h3><p>${esc(a.instructions)}</p><p class="muted">${esc(a.due_date||"")}</p>`;box.appendChild(c);const o=document.createElement("option");o.value=a.id;o.textContent=a.title;sel.appendChild(o);});
+ if(!(data||[]).length)box.textContent="No assignments posted to this classroom yet.";
+ if(currentClass.teacher_id===currentUser.id)await loadClassReviews();
+}
+$("createClassBtn").addEventListener("click",async()=>{
+ try{const name=$("className").value.trim();if(!name)throw new Error("Enter a class name.");const code=randomCode();
+ const {data,error}=await supabase.from("classrooms").insert({name,subject:$("classSubject").value.trim(),level:$("classLevel").value.trim(),teacher_id:currentUser.id,teacher_email:currentUser.email||"",join_code:code}).select().single();if(error)throw error;
+ const m=await supabase.from("classroom_members").upsert({classroom_id:data.id,user_id:currentUser.id,role:"teacher"},{onConflict:"classroom_id,user_id"});if(m.error)throw m.error;
+ const inv=await supabase.from("class_invites").insert({code,classroom_id:data.id,created_by:currentUser.id});if(inv.error)throw inv.error;
+ $("createdCode").textContent="Class created. Joining code: "+code;await loadClassrooms();message("Shared classroom created.");
+ }catch(e){message("Could not create classroom: "+e.message,true);}
+});
+$("joinClassBtn").addEventListener("click",async()=>{
+ try{const code=$("joinCode").value.trim().toUpperCase();if(!/^[A-Z0-9]{8}$/.test(code))throw new Error("Enter the 8-character code.");
+ const {data:invite,error}=await supabase.from("class_invites").select("*").eq("code",code).maybeSingle();if(error)throw error;if(!invite)throw new Error("Joining code not found.");
+ const {data:cls,error:classErr}=await supabase.from("classrooms").select("*").eq("id",invite.classroom_id).single();if(classErr)throw classErr;
+ if(cls.teacher_id===currentUser.id)throw new Error("You already own this classroom.");
+ const {error:joinErr}=await supabase.from("classroom_members").upsert({classroom_id:cls.id,user_id:currentUser.id,role:"student"},{onConflict:"classroom_id,user_id"});if(joinErr)throw joinErr;
+ $("joinCode").value="";await loadClassrooms();message("You joined "+cls.name+".");
+ }catch(e){message("Could not join classroom: "+e.message,true);}
+});
+$("postClassAssignmentBtn").addEventListener("click",async()=>{
+ try{if(!currentClass||currentClass.teacher_id!==currentUser.id)throw new Error("Select a classroom you teach.");const title=$("classAssignmentTitle").value.trim(),instructions=$("classAssignmentInstructions").value.trim();if(!title||!instructions)throw new Error("Enter title and instructions.");
+ const {error}=await supabase.from("assignments").insert({classroom_id:currentClass.id,title,instructions,due_date:$("classAssignmentDue").value||null,owner_id:currentUser.id,teacher_id:currentUser.id,subject:currentClass.subject||"",level:currentClass.level||""});if(error)throw error;
+ ["classAssignmentTitle","classAssignmentInstructions","classAssignmentDue"].forEach(id=>$(id).value="");await loadClassAssignments();message("Classroom assignment posted.");
+ }catch(e){message("Could not post assignment: "+e.message,true);}
+});
+$("submitClassWorkBtn").addEventListener("click",async()=>{
+ try{if(!currentClass)throw new Error("Select a classroom.");const assignmentId=$("classSubmissionSelect").value,answer=$("classSubmissionAnswer").value.trim();if(!assignmentId||!answer)throw new Error("Choose an assignment and enter your work.");
+ const a=await supabase.from("assignments").select("title").eq("id",assignmentId).single();if(a.error)throw a.error;
+ const {error}=await supabase.from("submissions").insert({classroom_id:currentClass.id,assignment_id:assignmentId,assignment_title:a.data.title,student_id:currentUser.id,student_name:currentProfile?.name||"Learner",student_email:currentUser.email||"",answer,reviewed:false,submitted_at:new Date().toISOString()});if(error)throw error;
+ $("classSubmissionAnswer").value="";message("Work submitted to classroom teacher.");
+ }catch(e){message("Could not submit work: "+e.message,true);}
+});
+async function loadClassReviews(){
+ const box=$("classReviews");box.textContent="Loading submissions...";
+ try{const {data,error}=await supabase.from("submissions").select("*").eq("classroom_id",currentClass.id).order("submitted_at",{ascending:false});if(error)throw error;box.innerHTML="";
+ (data||[]).forEach(x=>{const c=document.createElement("article");c.className="card";const h=document.createElement("h3");h.textContent=x.assignment_title||"Homework";const p=document.createElement("p");p.textContent=`${x.student_name||"Learner"} (${x.student_email||""}): ${x.answer||""}`;const mark=document.createElement("input");mark.placeholder="Mark";mark.value=x.mark||"";const fb=document.createElement("textarea");fb.placeholder="Feedback";fb.value=x.feedback||"";const b=document.createElement("button");b.textContent="Save review";b.onclick=async()=>{try{if(!mark.value.trim()||!fb.value.trim())throw new Error("Enter mark and feedback.");const {error}=await supabase.from("submissions").update({mark:mark.value.trim(),feedback:fb.value.trim(),reviewed:true,reviewed_by:currentUser.id,reviewed_at:new Date().toISOString()}).eq("id",x.id);if(error)throw error;await loadClassReviews();message("Review saved.");}catch(e){message(e.message,true);}};c.append(h,p,mark,fb,b);box.appendChild(c);});
+ if(!(data||[]).length)box.textContent="No submissions yet.";
+ }catch(e){box.textContent="Could not load classroom submissions: "+e.message;}
 }
 
-async function saveChatHistory(question,answer,subject){
- const user=auth.currentUser;
- if(!user)throw new Error("Please log in first.");
- const result=await addDoc(userHistory(user.uid),{
-  question,answer,subject,createdAt:serverTimestamp()
- });
- return result.id;
+$("saveOnlineBtn").addEventListener("click",async()=>{
+ try{const title=$("onlineTitle").value.trim(),link=$("onlineLink").value.trim();if(!title)throw new Error("Enter a class title.");const u=new URL(link);if(u.protocol!=="https:")throw new Error("Use a secure https:// link.");
+ const {error}=await supabase.from("online_classes").insert({owner_id:currentUser.id,title,subject:$("onlineSubject").value.trim(),class_date:$("onlineDate").value||null,class_time:$("onlineTime").value||null,link,notes:$("onlineNotes").value.trim()});if(error)throw error;
+ ["onlineTitle","onlineSubject","onlineDate","onlineTime","onlineLink","onlineNotes"].forEach(id=>$(id).value="");await loadOnlineClasses();message("Online class saved.");
+ }catch(e){message("Could not save online class: "+e.message,true);}
+});
+async function loadOnlineClasses(){
+ const box=$("onlineClasses");box.textContent="Loading...";
+ try{const {data,error}=await supabase.from("online_classes").select("*").eq("owner_id",currentUser.id).order("class_date",{ascending:true});if(error)throw error;box.innerHTML="";
+ (data||[]).forEach(x=>{const c=document.createElement("article");c.className="card";const h=document.createElement("h3");h.textContent=x.title;const p=document.createElement("p");p.textContent=`${x.subject||""} · ${x.class_date||"Date not set"} · ${x.class_time||""}`;const a=document.createElement("a");a.href=x.link;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Open meeting";const d=document.createElement("button");d.className="danger";d.textContent="Delete";d.onclick=async()=>{try{const {error}=await supabase.from("online_classes").delete().eq("id",x.id).eq("owner_id",currentUser.id);if(error)throw error;await loadOnlineClasses();}catch(e){message(e.message,true);}};c.append(h,p,a,d);box.appendChild(c);});
+ if(!(data||[]).length)box.textContent="No online classes saved yet.";
+ }catch(e){box.textContent="Could not load online classes: "+e.message;}
 }
-
-function addChatMessage(text,type){
- const div=document.createElement("div");
- div.className="chat-message "+type;
- div.textContent=text;
- $("chatBox").appendChild(div);
+$("savePlanBtn").addEventListener("click",async()=>{
+ try{const title=$("planTitle").value.trim();if(!title)throw new Error("Enter a plan title.");const {error}=await supabase.from("teacher_plans").insert({owner_id:currentUser.id,title,level:$("planLevel").value.trim(),subject:$("planSubject").value.trim(),notes:$("planNotes").value.trim()});if(error)throw error;
+ ["planTitle","planLevel","planSubject","planNotes"].forEach(id=>$(id).value="");await loadPlans();message("Lesson plan saved.");
+ }catch(e){message("Could not save plan: "+e.message,true);}
+});
+async function loadPlans(){
+ const box=$("plansList");box.textContent="Loading...";
+ try{const {data,error}=await supabase.from("teacher_plans").select("*").eq("owner_id",currentUser.id).order("created_at",{ascending:false});if(error)throw error;box.innerHTML="";
+ (data||[]).forEach(x=>{const c=document.createElement("article");c.className="card";c.innerHTML=`<h3>${esc(x.title)}</h3><p class="muted">${esc(x.level)} · ${esc(x.subject)}</p><p>${esc(x.notes)}</p>`;box.appendChild(c);});
+ if(!(data||[]).length)box.textContent="No lesson plans saved yet.";
+ }catch(e){box.textContent="Could not load plans: "+e.message;}
 }
-
-$("sendBtn").addEventListener("click",async()=>{
- const user=auth.currentUser;
- const question=$("questionInput").value.trim();
- const subject=$("subject").value;
- if(!user){showMessage("Please log in first.",true);return;}
- if(!question){showMessage("Please write a question first.",true);return;}
- try{
-  const answer=getAnswer(question,subject);
-  showMessage("Saving your question and answer...");
-  const id=await saveChatHistory(question,answer,subject);
-  addChatMessage("You ("+subject+"): "+question,"question");
-  addChatMessage("HAKORIMANA AI: "+answer,"answer");
-  loadedHistory.push({id,question,answer,subject,createdAt:new Date()});
-  renderHistoryList();
-  renderStatistics();
-  $("questionInput").value="";
-  showMessage("Question and answer saved successfully!");
- }catch(error){
-  showMessage("Could not save conversation: "+error.message,true);
- }
+async function loadGoal(){
+ try{const {data,error}=await supabase.from("learning_goals").select("*").eq("user_id",currentUser.id).maybeSingle();if(error)throw error;if(data){$("goalInput").value=data.goal||"";$("dailyTarget").value=data.daily_target||3;} }catch(e){message("Could not load learning goal: "+e.message,true);}
+}
+$("saveGoalBtn").addEventListener("click",async()=>{
+ try{const goal=$("goalInput").value.trim(),daily_target=Number($("dailyTarget").value);if(!goal)throw new Error("Enter your learning goal.");if(!Number.isInteger(daily_target)||daily_target<1||daily_target>100)throw new Error("Daily target must be between 1 and 100.");
+ const existing=await supabase.from("learning_goals").select("user_id").eq("user_id",currentUser.id).maybeSingle();if(existing.error)throw existing.error;let result;if(existing.data){result=await supabase.from("learning_goals").update({goal,daily_target,updated_at:new Date().toISOString()}).eq("user_id",currentUser.id);}else{result=await supabase.from("learning_goals").insert({user_id:currentUser.id,goal,daily_target,updated_at:new Date().toISOString()});}if(result.error)throw result.error;$("goalStatus").textContent="Your learning goal was saved.";message("Learning goal saved.");
+ }catch(e){message("Could not save goal: "+e.message,true);}
 });
 
-$("clearBtn").addEventListener("click",()=>{
- $("chatBox").textContent="Visible conversation cleared. Your saved records remain in Firebase.";
- showMessage("Visible conversation cleared. Saved history was not deleted.");
+$("saveRoleBtn").addEventListener("click",async()=>{
+ try{const role=$("roleSelect").value;const {error}=await supabase.from("profiles").upsert({id:currentUser.id,name:currentProfile?.name||currentProfile?.full_name||"Learner",full_name:currentProfile?.full_name||currentProfile?.name||"Learner",email:currentUser.email||"",role},{onConflict:"id"});if(error)throw error;await loadProfile(currentUser);await loadTeacherSubmissions();message("Account role updated.");}catch(e){message("Could not update role: "+e.message,true);}
 });
-
-async function loadChatHistory(user){
- $("chatBox").textContent="";
- $("historyList").textContent="Loading saved conversations...";
- loadedHistory=[];
- try{
-  const q=query(userHistory(user.uid),orderBy("createdAt","asc"));
-  const snap=await getDocs(q);
-  snap.forEach(d=>{
-   const data=d.data();
-   const item={
-    id:d.id,
-    question:data.question||"",
-    answer:data.answer||"",
-    subject:data.subject||"General",
-    createdAt:data.createdAt||null
-   };
-   loadedHistory.push(item);
-   addChatMessage("You ("+item.subject+"): "+item.question,"question");
-   addChatMessage("HAKORIMANA AI: "+item.answer,"answer");
-  });
-  if(!loadedHistory.length)$("chatBox").textContent="No saved conversations yet. Ask your first question!";
-  renderHistoryList();
-  renderStatistics();
- }catch(error){
-  $("historyList").textContent="Unable to load saved history.";
-  showMessage("History loading error: "+error.message,true);
- }
-}
-
-function downloadText(filename,content){
- const blob=new Blob([content],{type:"text/plain;charset=utf-8"});
- const url=URL.createObjectURL(blob);
- const link=document.createElement("a");
- link.href=url;
- link.download=filename;
- document.body.appendChild(link);
- link.click();
- link.remove();
- URL.revokeObjectURL(url);
-}
-
-function conversationText(item){
- return "HAKORIMANA AI\nSubject: "+item.subject+
- "\nDate: "+formatDate(item.createdAt)+
- "\n\nQUESTION:\n"+item.question+
- "\n\nANSWER:\n"+item.answer+"\n\n--------------------\n";
-}
-
-function renderHistoryList(){
- const search=$("historySearch").value.trim().toLowerCase();
- const subject=$("historyFilter").value;
- const box=$("historyList");
- box.textContent="";
- const results=loadedHistory.filter(item=>
-  (subject==="All"||item.subject===subject)&&
-  (item.question.toLowerCase().includes(search)||
-   item.answer.toLowerCase().includes(search))
- );
- if(!results.length){
-  box.textContent=loadedHistory.length?"No matching conversations.":"No saved conversations yet.";
-  return;
- }
- results.forEach(item=>{
-  const card=document.createElement("div");
-  card.className="history-item";
-  const heading=document.createElement("strong");
-  heading.textContent="Subject: "+item.subject;
-  const date=document.createElement("p");
-  date.className="small-note";
-  date.textContent=formatDate(item.createdAt);
-  const question=document.createElement("p");
-  question.textContent="Question: "+item.question;
-  const answer=document.createElement("p");
-  answer.textContent="Answer: "+item.answer;
-  const download=document.createElement("button");
-  download.className="download";
-  download.textContent="Download This Conversation";
-  download.addEventListener("click",()=>{
-   downloadText("hakorimana-ai-conversation.txt",conversationText(item));
-  });
-  const remove=document.createElement("button");
-  remove.className="danger";
-  remove.textContent="Delete This Conversation";
-  remove.addEventListener("click",async()=>{
-   const user=auth.currentUser;
-   if(!user)return;
-   if(!confirm("Permanently delete this saved conversation?"))return;
-   try{
-    await deleteDoc(doc(db,"users",user.uid,"chatHistory",item.id));
-    loadedHistory=loadedHistory.filter(x=>x.id!==item.id);
-    renderHistoryList();
-    renderStatistics();
-    showMessage("Conversation deleted successfully!");
-   }catch(error){
-    showMessage("Delete error: "+error.message,true);
-   }
-  });
-  card.append(heading,date,question,answer,download,remove);
-  box.appendChild(card);
- });
-}
-
-$("historySearch").addEventListener("input",renderHistoryList);
-$("historyFilter").addEventListener("change",renderHistoryList);
-
-$("exportAllBtn").addEventListener("click",()=>{
- if(!loadedHistory.length){showMessage("There are no conversations to download.",true);return;}
- const content=loadedHistory.map(conversationText).join("\n");
- downloadText("hakorimana-ai-all-conversations.txt",content);
- showMessage("All conversations downloaded successfully!");
-});
-
-$("reloadHistoryBtn").addEventListener("click",async()=>{
- const user=auth.currentUser;
- if(!user){showMessage("Please log in first.",true);return;}
- await loadChatHistory(user);
- showMessage("Saved chat history reloaded.");
-});
-
-$("refreshStatsBtn").addEventListener("click",async()=>{
- const user=auth.currentUser;
- if(!user)return;
- await loadChatHistory(user);
- showMessage("Statistics refreshed.");
-});
-
-$("refreshProgressBtn").addEventListener("click",async()=>{
- const user=auth.currentUser;
- if(!user)return;
- await loadChatHistory(user);
- showMessage("Learning progress refreshed.");
-});
-
 
 $("registerBtn").addEventListener("click",async()=>{
- const name=$("registerName").value.trim();
- const email=$("registerEmail").value.trim();
- const password=$("registerPassword").value;
-
- if(!name||!email||!password){
-  showMessage("Please fill in all registration fields.",true);
-  return;
- }
-
- if(password.length<6){
-  showMessage("Your password must contain at least 6 characters.",true);
-  return;
- }
-
- try{
-  showMessage("Creating your account...");
-
-  const {data,error}=await supabaseClient.auth.signUp({
-   email:email,
-   password:password,
-   options:{
- data:{name:name},
- emailRedirectTo:"https://hakorimanajeanbaptiste16-bit.github.io/HAKORIMANA-AI/"
-}
-  });
-
-  if(error) throw error;
-
-  if(data.session && data.user){
-   const {error:profileError}=await supabaseClient
-    .from("profiles")
-    .upsert({
-     id:data.user.id,
-     name:name,
-     email:email
-    },{onConflict:"id"});
-
-   if(profileError) throw profileError;
-   showMessage("Registration successful!");
-  }else{
-   showMessage("Account created! Check your email to confirm your account, then log in.");
-  }
-
- }catch(error){
-  showMessage("Registration error: "+error.message,true);
- }
+ try{const name=$("registerName").value.trim(),email=$("registerEmail").value.trim(),password=$("registerPassword").value,role=$("registerRole").value;if(!name||!email||password.length<6)throw new Error("Enter your name, a valid email and a password of at least 6 characters.");
+ const {data,error}=await supabase.auth.signUp({email,password,options:{data:{full_name:name}}});if(error)throw error;
+ if(data.user){const {error:profileError}=await supabase.from("profiles").upsert({id:data.user.id,name,full_name:name,email,role},{onConflict:"id"});if(profileError)throw profileError;}
+ if(data.session){await loadDashboard(data.user);}else{message("Account created. Check your email for a confirmation link, then log in.");}
+ }catch(e){message("Registration error: "+e.message,true);}
 });
-
-
-
 $("loginBtn").addEventListener("click",async()=>{
- const email=$("loginEmail").value.trim();
- const password=$("loginPassword").value;
-
- if(!email||!password){
-  showMessage("Please enter your email and password.",true);
-  return;
- }
-
- try{
-  showMessage("Logging in...");
-
-  const {data,error}=await supabaseClient.auth.signInWithPassword({
-   email:email,
-   password:password
-  });
-
-  if(error) throw error;
-
-  showMessage("Login successful!");
- }catch(error){
-  showMessage("Login error: "+error.message,true);
- }
+ try{const email=$("loginEmail").value.trim(),password=$("loginPassword").value;if(!email||!password)throw new Error("Enter your email and password.");const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;await loadDashboard(data.user);message("Login successful.");}catch(e){message("Login error: "+e.message,true);}
 });
-
-$("resetPasswordBtn").addEventListener("click",async()=>{
- const email=$("loginEmail").value.trim();
-
- if(!email){
-  showMessage("Enter your email address first.",true);
-  return;
- }
-
- try{
-  showMessage("Sending password reset email...");
-
-  const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{
-   redirectTo:"https://hakorimanajeanbaptiste16-bit.github.io/HAKORIMANA-AI/"
-  });
-
-  if(error)throw error;
-
-  showMessage("Password reset email sent. Check your inbox.");
-
- }catch(error){
-  showMessage("Password reset error: "+error.message,true);
- }
+$("logoutBtn").addEventListener("click",async()=>{const {error}=await supabase.auth.signOut();if(error){message(error.message,true);return;}currentUser=null;currentProfile=null;$("dashboard").classList.add("hidden");$("headerAccount").classList.add("hidden");$("authSection").classList.remove("hidden");message("You have logged out.");});
+$("forgotBtn").addEventListener("click",()=>{$("authSection").classList.add("hidden");$("resetSection").classList.remove("hidden");});
+$("sendResetBtn").addEventListener("click",async()=>{
+ try{const email=$("resetEmail").value.trim();if(!email)throw new Error("Enter your account email.");const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)throw error;message("Password reset email sent. Check your inbox.");}catch(e){message("Could not send reset email: "+e.message,true);}
 });
-
-$("logoutBtn").addEventListener("click",async()=>{
- try{
-  const {error}=await supabaseClient.auth.signOut();
-
-  if(error) throw error;
-
-  showMessage("You have logged out.");
- }catch(error){
-  showMessage("Logout error: "+error.message,true);
- }
+supabase.auth.onAuthStateChange((event,session)=>{
+ if(event==="PASSWORD_RECOVERY"){message("Password recovery opened. Use the reset link from your email.");}
+ if(session?.user&&!currentUser){setTimeout(()=>loadDashboard(session.user).catch(e=>message("Dashboard error: "+e.message,true)),0);}
+ if(!session?.user&&currentUser){currentUser=null;currentProfile=null;$("dashboard").classList.add("hidden");$("headerAccount").classList.add("hidden");$("authSection").classList.remove("hidden");}
 });
-
-
-// LEVEL 32 — Shared classroom records. Classroom membership is verified by Firestore rules.
-let activeSharedClassId="";
-let activeSharedClass=null;
-function makeClassCode(){return Math.random().toString(36).slice(2,10).toUpperCase();}
-function setupSharedClassOptions(){
- const sub=$("sharedClassSubject"),lev=$("sharedClassLevel");
- if(sub.options.length===0)subjects.filter(x=>x!=="General").forEach(x=>{const o=document.createElement("option");o.value=x;o.textContent=x;sub.appendChild(o);});
- if(lev.options.length===0)levels.forEach(x=>{const o=document.createElement("option");o.value=x;o.textContent=x;lev.appendChild(o);});
-}
-async function loadSharedClassrooms(){
- const user=auth.currentUser;if(!user)return;
- const chosenRole=$("accountRole").value;$("teacherClassroomTools").classList.toggle("hidden",chosenRole!=="teacher");$("studentClassroomTools").classList.toggle("hidden",chosenRole==="teacher");
- const select=$("sharedClassSelect");select.innerHTML='<option value="">Choose a classroom</option>';
- try{
-  const memberships=await getDocs(collection(db,"users",user.uid,"classMemberships"));
-  const classes=[];
-  for(const membership of memberships.docs){
-   const classId=membership.id;const classSnap=await getDoc(doc(db,"classrooms",classId));
-   if(classSnap.exists())classes.push({id:classId,...classSnap.data(),memberRole:membership.data().role||"student"});
-  }
-  classes.sort((a,b)=>(a.name||"").localeCompare(b.name||""));
-  classes.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=(c.name||"Classroom")+" — "+(c.subject||"");select.appendChild(o);});
-  if(activeSharedClassId&&classes.some(c=>c.id===activeSharedClassId))select.value=activeSharedClassId;
-  else if(classes.length){select.value=classes[0].id;activeSharedClassId=classes[0].id;}
-  else{activeSharedClassId="";activeSharedClass=null;$("sharedClassDetails").textContent="You have not joined or created a shared classroom yet.";$("sharedAssignmentsList").textContent="No classroom selected.";}
-  if(select.value)await loadSelectedSharedClass();
- }catch(error){$("sharedClassDetails").textContent="Could not load classrooms: "+error.message;}
-}
-async function loadSelectedSharedClass(){
- const user=auth.currentUser;const classId=$("sharedClassSelect").value;if(!user||!classId)return;
- activeSharedClassId=classId;
- try{
-  const snap=await getDoc(doc(db,"classrooms",classId));if(!snap.exists())throw new Error("This classroom no longer exists.");
-  activeSharedClass={id:classId,...snap.data()};
-  const role=activeSharedClass.teacherUid===user.uid?"teacher":"student";
-  $("sharedClassDetails").textContent=(activeSharedClass.name||"Classroom")+" | "+(activeSharedClass.subject||"")+" | "+(activeSharedClass.level||"")+" | Your access: "+role+(role==="teacher"?" | Joining code: "+(activeSharedClass.joinCode||"hidden"):"");
-  $("teacherClassroomTools").classList.toggle("hidden",role!=="teacher");
-  $("studentClassroomTools").classList.toggle("hidden",role==="teacher");
-  $("sharedStudentSubmit").classList.toggle("hidden",role==="teacher");
-  $("sharedTeacherReviews").classList.toggle("hidden",role!=="teacher");
-  await loadSharedClassAssignments(classId,role);
- }catch(error){showMessage("Could not open classroom: "+error.message,true);}
-}
-async function loadSharedClassAssignments(classId,role){
- const list=$("sharedAssignmentsList"),select=$("sharedSubmissionAssignment");list.textContent="Loading assignments...";select.innerHTML='<option value="">Select an assignment</option>';
- try{
-  const snap=await getDocs(collection(db,"classrooms",classId,"assignments"));const items=snap.docs.map(d=>({id:d.id,...d.data()}));
-  items.sort((a,b)=>(a.dueDate||"9999").localeCompare(b.dueDate||"9999"));list.textContent="";
-  if(!items.length)list.textContent="No assignments have been posted to this class yet.";
-  items.forEach(a=>{const card=document.createElement("article");card.className="assignment-card";const h=document.createElement("h4");h.textContent=a.title||"Assignment";const meta=document.createElement("p");meta.textContent=(a.subject||"")+(a.dueDate?" • Due: "+a.dueDate:"");const body=document.createElement("p");body.textContent=a.instructions||"No instructions.";card.append(h,meta,body);list.appendChild(card);const o=document.createElement("option");o.value=a.id;o.textContent=a.title||"Assignment";select.appendChild(o);});
-  if(role==="teacher")await loadSharedClassSubmissions(classId);
- }catch(error){list.textContent="Could not load class assignments: "+error.message;}
-}
-async function loadSharedClassSubmissions(classId){
- const box=$("sharedSubmissionsList");box.textContent="Loading learner submissions...";
- try{
-  const snap=await getDocs(collection(db,"classrooms",classId,"submissions"));box.textContent="";
-  if(snap.empty){box.textContent="No student submissions yet.";return;}
-  snap.forEach(d=>{const item=d.data();const card=document.createElement("article");card.className="assignment-card";const h=document.createElement("h4");h.textContent=item.assignmentTitle||"Homework";const learner=document.createElement("p");learner.textContent="Learner: "+(item.studentName||"Student")+" ("+(item.studentEmail||"no email")+")";const answer=document.createElement("p");answer.textContent="Submitted work: "+(item.answer||"");const mark=document.createElement("input");mark.placeholder="Mark, e.g. 8/10";mark.maxLength=30;mark.value=item.mark||"";const feedback=document.createElement("textarea");feedback.rows=2;feedback.maxLength=2000;feedback.placeholder="Feedback for learner";feedback.value=item.feedback||"";const btn=document.createElement("button");btn.textContent=item.reviewed?"Update Review":"Save Review";btn.addEventListener("click",async()=>{if(!mark.value.trim()||!feedback.value.trim()){showMessage("Enter both a mark and feedback.",true);return;}btn.disabled=true;try{await setDoc(doc(db,"classrooms",classId,"submissions",d.id),{mark:mark.value.trim(),feedback:feedback.value.trim(),reviewed:true,reviewedAt:serverTimestamp(),reviewedBy:auth.currentUser.uid},{merge:true});showMessage("Classroom review saved.");await loadSharedClassSubmissions(classId);}catch(e){showMessage("Could not save review: "+e.message,true);btn.disabled=false;}});card.append(h,learner,answer,mark,feedback,btn);if(item.reviewed){const status=document.createElement("p");status.textContent="Reviewed • Mark: "+item.mark+" • Feedback: "+item.feedback;card.appendChild(status);}box.appendChild(card);});
- }catch(error){box.textContent="Could not load submissions: "+error.message;}
-}
-$("createSharedClassBtn").addEventListener("click",async()=>{
- const user=auth.currentUser;if(!user){showMessage("Log in first.",true);return;}const name=$("sharedClassName").value.trim();if(!name){showMessage("Enter a class name.",true);return;}
- try{const code=makeClassCode();const classRef=await addDoc(collection(db,"classrooms"),{name,subject:$("sharedClassSubject").value,level:$("sharedClassLevel").value,teacherUid:user.uid,teacherEmail:user.email||"",joinCode:code,createdAt:serverTimestamp()});await setDoc(doc(db,"classInvites",code),{classId:classRef.id,teacherUid:user.uid,createdAt:serverTimestamp()});await setDoc(doc(db,"classrooms",classRef.id,"members",user.uid),{uid:user.uid,role:"teacher",joinedAt:serverTimestamp()});await setDoc(doc(db,"users",user.uid,"classMemberships",classRef.id),{classId:classRef.id,role:"teacher",joinedAt:serverTimestamp()});$("newClassCode").textContent="Your class joining code is: "+code+" — share this code only with your learners.";$("sharedClassName").value="";activeSharedClassId=classRef.id;await loadSharedClassrooms();showMessage("Shared classroom created.");}catch(e){showMessage("Could not create classroom: "+e.message,true);}
-});
-$("joinSharedClassBtn").addEventListener("click",async()=>{
- const user=auth.currentUser;const code=$("classJoinCode").value.trim().toUpperCase();if(!user){showMessage("Log in first.",true);return;}if(!/^[A-Z0-9]{8}$/.test(code)){showMessage("Enter the 8-character joining code from your teacher.",true);return;}
- try{const invite=await getDoc(doc(db,"classInvites",code));if(!invite.exists())throw new Error("That joining code was not found.");const classId=invite.data().classId;const cls=await getDoc(doc(db,"classrooms",classId));if(!cls.exists())throw new Error("The classroom is unavailable.");if(cls.data().teacherUid===user.uid)throw new Error("The teacher account already owns this class.");await setDoc(doc(db,"classrooms",classId,"members",user.uid),{uid:user.uid,role:"student",email:user.email||"",inviteCode:code,joinedAt:serverTimestamp()});await setDoc(doc(db,"users",user.uid,"classMemberships",classId),{classId,role:"student",joinedAt:serverTimestamp()});$("classJoinCode").value="";activeSharedClassId=classId;await loadSharedClassrooms();showMessage("You have joined "+(cls.data().name||"the classroom")+".");}catch(e){showMessage("Could not join class: "+e.message,true);}
-});
-$("postSharedAssignmentBtn").addEventListener("click",async()=>{const user=auth.currentUser;const title=$("sharedAssignmentTitle").value.trim();const instructions=$("sharedAssignmentInstructions").value.trim();if(!user||!activeSharedClassId||activeSharedClass?.teacherUid!==user.uid){showMessage("Select a classroom that you teach.",true);return;}if(!title||!instructions){showMessage("Enter the assignment title and instructions.",true);return;}try{await addDoc(collection(db,"classrooms",activeSharedClassId,"assignments"),{title,instructions,subject:activeSharedClass.subject||"",dueDate:$("sharedAssignmentDue").value,teacherUid:user.uid,createdAt:serverTimestamp()});$("sharedAssignmentTitle").value="";$("sharedAssignmentInstructions").value="";$("sharedAssignmentDue").value="";await loadSharedClassAssignments(activeSharedClassId,"teacher");showMessage("Assignment posted to the shared classroom.");}catch(e){showMessage("Could not post assignment: "+e.message,true);}});
-$("submitSharedWorkBtn").addEventListener("click",async()=>{const user=auth.currentUser;const assignmentId=$("sharedSubmissionAssignment").value;const answer=$("sharedSubmissionAnswer").value.trim();if(!user||!activeSharedClassId||!assignmentId||!answer){showMessage("Choose an assignment and enter your work.",true);return;}try{const assignment=await getDoc(doc(db,"classrooms",activeSharedClassId,"assignments",assignmentId));if(!assignment.exists())throw new Error("Assignment not found.");const profile=await getDoc(doc(db,"users",user.uid));await addDoc(collection(db,"classrooms",activeSharedClassId,"submissions"),{assignmentId,assignmentTitle:assignment.data().title||"Assignment",studentUid:user.uid,studentName:profile.exists()?(profile.data().name||"Student"):"Student",studentEmail:user.email||"",answer,reviewed:false,submittedAt:serverTimestamp()});$("sharedSubmissionAnswer").value="";showMessage("Your work has been submitted to the classroom teacher.");}catch(e){showMessage("Could not submit work: "+e.message,true);}});
-$("sharedClassSelect").addEventListener("change",loadSelectedSharedClass);
-$("refreshSharedClassesBtn").addEventListener("click",loadSharedClassrooms);
-// LEVEL 32 — GLOBAL ONLINE LESSONS CATALOGUE
-
-const globalOnlineResources = [
- {
-  name:"REB e-Learning",
-  country:"Rwanda",
-  subject:"General",
-  level:"All Levels",
-  type:"Courses",
-  description:"Digital learning resources from Rwanda Education Board.",
-  url:"https://elearning.reb.rw/"
- },
- {
-  name:"Ingazi",
-  country:"Rwanda",
-  subject:"General",
-  level:"All Levels",
-  type:"Courses",
-  description:"Explore Rwanda-based learning opportunities.",
-  url:"https://www.ingazi.rw/"
- },
- {
-  name:"Khan Academy",
-  country:"International",
-  subject:"Mathematics",
-  level:"All Levels",
-  type:"Lessons",
-  description:"Free lessons and practice in mathematics and other subjects.",
-  url:"https://www.khanacademy.org/"
- },
- {
-  name:"BBC Bitesize",
-  country:"United Kingdom",
-  subject:"General",
-  level:"Primary (P1–P6)",
-  type:"Lessons",
-  description:"School learning resources, explanations and revision.",
-  url:"https://www.bbc.co.uk/bitesize"
- },
- {
-  name:"OpenStax",
-  country:"United States",
-  subject:"Science",
-  level:"Higher Education",
-  type:"Books",
-  description:"Free, openly licensed textbooks.",
-  url:"https://openstax.org/"
- },
- {
-  name:"PhET Interactive Simulations",
-  country:"United States",
-  subject:"Physics",
-  level:"All Levels",
-  type:"Simulations",
-  description:"Interactive science and mathematics simulations.",
-  url:"https://phet.colorado.edu/"
- },
- {
-  name:"OER Commons",
-  country:"International",
-  subject:"General",
-  level:"All Levels",
-  type:"Lessons",
-  description:"Discover openly licensed teaching and learning materials.",
-  url:"https://www.oercommons.org/"
- },
- {
-  name:"freeCodeCamp",
-  country:"International",
-  subject:"Computer Programming",
-  level:"All Levels",
-  type:"Courses",
-  description:"Learn programming and web development.",
-  url:"https://www.freecodecamp.org/"
- },
- {
-  name:"Code.org",
-  country:"United States",
-  subject:"ICT",
-  level:"All Levels",
-  type:"Lessons",
-  description:"Learn computer science and coding through activities.",
-  url:"https://code.org/"
- },
- {
-  name:"Scratch",
-  country:"International",
-  subject:"Computer Programming",
-  level:"All Levels",
-  type:"Lessons",
-  description:"Create interactive stories, games and animations while learning programming.",
-  url:"https://scratch.mit.edu/"
- },
- {
-  name:"OpenLearn",
-  country:"United Kingdom",
-  subject:"General",
-  level:"Adult and Continuing Education",
-  type:"Courses",
-  description:"Free courses and learning materials from The Open University.",
-  url:"https://www.open.edu/openlearn/"
- },
- {
-  name:"MIT OpenCourseWare",
-  country:"United States",
-  subject:"Science",
-  level:"Higher Education",
-  type:"Courses",
-  description:"Open educational materials from MIT courses.",
-  url:"https://ocw.mit.edu/"
- }
-];
-
-function renderGlobalOnlineLessons(){
- const search=$("onlineLessonSearch").value.toLowerCase().trim();
- const level=$("onlineLessonLevel").value;
- const subject=$("onlineLessonSubject").value;
- const type=$("onlineLessonType").value;
-
- const results=globalOnlineResources.filter(resource=>{
-  const matchesSearch=
-   resource.name.toLowerCase().includes(search)||
-   resource.description.toLowerCase().includes(search)||
-   resource.subject.toLowerCase().includes(search)||
-   resource.country.toLowerCase().includes(search);
-
-  const matchesLevel=
-   level==="All"||
-   resource.level==="All Levels"||
-   resource.level===level;
-
-  const matchesSubject=
-   subject==="All"||
-   resource.subject==="General"||
-   resource.subject===subject;
-
-  const matchesType=
-   type==="All"||resource.type===type;
-
-  return matchesSearch&&matchesLevel&&matchesSubject&&matchesType;
- });
-
- $("onlineLessonCount").textContent=
-  results.length+" learning resource(s) found.";
-
- const box=$("onlineLessonList");
- box.textContent="";
-
- if(!results.length){
-  box.textContent="No resources match your search. Try changing your filters.";
-  return;
- }
-
- results.forEach(resource=>{
-  const card=document.createElement("article");
-  card.className="online-resource-card";
-
-  const heading=document.createElement("h3");
-  heading.textContent=resource.name;
-
-  const details=document.createElement("p");
-  details.textContent=
-   resource.country+" | "+resource.subject+" | "+resource.type;
-
-  const education=document.createElement("p");
-  education.textContent="Education level: "+resource.level;
-
-  const description=document.createElement("p");
-  description.textContent=resource.description;
-
-  const link=document.createElement("a");
-  link.href=resource.url;
-  link.target="_blank";
-  link.rel="noopener noreferrer";
-  link.textContent="Visit Learning Platform";
-
-  card.append(
-   heading,
-   details,
-   education,
-   description,
-   link
-  );
-
-  box.appendChild(card);
- });
-}
-
-$("onlineLessonSearch").addEventListener(
- "input",renderGlobalOnlineLessons
-);
-
-$("onlineLessonLevel").addEventListener(
- "change",renderGlobalOnlineLessons
-);
-
-$("onlineLessonSubject").addEventListener(
- "change",renderGlobalOnlineLessons
-);
-
-$("onlineLessonType").addEventListener(
- "change",renderGlobalOnlineLessons
-);
-
-renderGlobalOnlineLessons();
-
-async function handleSupabaseAuthState(user){
- if(user){
-  $("authSection").classList.add("hidden");
-  $("dashboard").classList.remove("hidden");
-  $("profileEmail").textContent=user.email||"";
-
-  try{
-   const {data:profile,error:profileError}=await supabaseClient
-    .from("profiles")
-    .select("name, role")
-    .eq("id",user.id)
-    .maybeSingle();
-
-   if(profileError)throw profileError;
-
-   $("profileName").textContent=profile?.name||"Student";
-
-   setupTeacherPlanOptions();
-   setupOnlineClassOptions();
-   setupAssignmentOptions();
-   setupSharedClassOptions();
-
-   await loadOnlineClasses();
-
-   const savedRole=profile?.role==="teacher"?"teacher":"student";
-
-   $("accountRole").value=savedRole;
-   showRolePanel(savedRole);
-   showAssignmentPanels(savedRole);
-
-   await loadSharedClassrooms();
-
-   if(savedRole==="teacher"){
-    await loadTeacherPlans();
-    await loadAssignments();
-    await loadSubmissionsForTeacher();
-   }else{
-    await loadAssignments();
-    await loadMySubmissions();
-   }
-
-   await loadCompletedLessons(user);
-   renderCertificates();
-   await loadProgressReport();
-   await loadLearningGoal(user);
-   await loadChatHistory(user);
-
-  }catch(error){
-   showMessage("Could not load your profile: "+error.message,true);
-  }
-
- }else{
-  $("authSection").classList.remove("hidden");
-  $("dashboard").classList.add("hidden");
-  $("chatBox").textContent="";
-  $("historyList").textContent="";
-  loadedHistory=[];
-  activeSharedClassId="";
-  activeSharedClass=null;
-
-  $("sharedClassSelect").innerHTML=
-   '<option value="">No classroom selected</option>';
-
-  completedLessons.clear();
-  completedLessonDates.clear();
-
-  $("certificateList").textContent=
-   "Log in to view your certificates.";
-
-  renderStatistics();
- }
-}
-
-
-supabaseClient.auth.onAuthStateChange((event,session)=>{
- if(event==="PASSWORD_RECOVERY"){
-  $("authSection").classList.add("hidden");
-  $("dashboard").classList.add("hidden");
-  $("passwordResetSection").classList.remove("hidden");
-  return;
- }
-
- const user=session?.user||null;
- Promise.resolve().then(()=>handleSupabaseAuthState(user));
-});
-
-$("saveNewPasswordBtn").addEventListener("click",async()=>{
- const password=$("newPassword").value;
-
- if(password.length<6){
-  showMessage("Password must contain at least 6 characters.",true);
-  return;
- }
-
- try{
-  showMessage("Updating password...");
-
-  const {error}=await supabaseClient.auth.updateUser({
-   password:password
-  });
-
-  if(error)throw error;
-
-  $("passwordResetSection").classList.add("hidden");
-  $("authSection").classList.remove("hidden");
-  $("newPassword").value="";
-
-  showMessage("Password updated successfully! You can now log in.");
-
- }catch(error){
-  showMessage("Password update error: "+error.message,true);
- }
-});
-
-
-renderLessons();
+const {data:{session},error:sessionError}=await supabase.auth.getSession();
+if(sessionError)message("Session error: "+sessionError.message,true);
+if(session?.user){try{await loadDashboard(session.user);}catch(e){message("Could not load dashboard: "+e.message,true);}}
 </script>
 </body>
 </html>
