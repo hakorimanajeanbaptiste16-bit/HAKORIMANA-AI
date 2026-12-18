@@ -2619,47 +2619,83 @@ $("onlineLessonType").addEventListener(
 );
 
 renderGlobalOnlineLessons();
-onAuthStateChanged(auth,async user=>{
+
+async function handleSupabaseAuthState(user){
  if(user){
   $("authSection").classList.add("hidden");
   $("dashboard").classList.remove("hidden");
   $("profileEmail").textContent=user.email||"";
+
   try{
-   const profile=await getDoc(doc(db,"users",user.uid));
-   $("profileName").textContent=profile.exists()?(profile.data().name||"Student"):"Student";
+   const {data:profile,error:profileError}=await supabaseClient
+    .from("profiles")
+    .select("name, role")
+    .eq("id",user.id)
+    .maybeSingle();
+
+   if(profileError)throw profileError;
+
+   $("profileName").textContent=profile?.name||"Student";
+
    setupTeacherPlanOptions();
    setupOnlineClassOptions();
    setupAssignmentOptions();
    setupSharedClassOptions();
+
    await loadOnlineClasses();
-   const savedRole=profile.exists()&&profile.data().role==="teacher"?"teacher":"student";
+
+   const savedRole=profile?.role==="teacher"?"teacher":"student";
+
    $("accountRole").value=savedRole;
    showRolePanel(savedRole);
    showAssignmentPanels(savedRole);
+
    await loadSharedClassrooms();
-   if(savedRole==="teacher"){await loadTeacherPlans();await loadAssignments();await loadSubmissionsForTeacher();}
-   else{await loadAssignments();await loadMySubmissions();}
+
+   if(savedRole==="teacher"){
+    await loadTeacherPlans();
+    await loadAssignments();
+    await loadSubmissionsForTeacher();
+   }else{
+    await loadAssignments();
+    await loadMySubmissions();
+   }
+
    await loadCompletedLessons(user);
    renderCertificates();
    await loadProgressReport();
    await loadLearningGoal(user);
    await loadChatHistory(user);
+
   }catch(error){
    showMessage("Could not load your profile: "+error.message,true);
   }
+
  }else{
   $("authSection").classList.remove("hidden");
   $("dashboard").classList.add("hidden");
   $("chatBox").textContent="";
   $("historyList").textContent="";
   loadedHistory=[];
-  activeSharedClassId="";activeSharedClass=null;
-  $("sharedClassSelect").innerHTML='<option value="">No classroom selected</option>';
+  activeSharedClassId="";
+  activeSharedClass=null;
+
+  $("sharedClassSelect").innerHTML=
+   '<option value="">No classroom selected</option>';
+
   completedLessons.clear();
   completedLessonDates.clear();
-  $("certificateList").textContent="Log in to view your certificates.";
+
+  $("certificateList").textContent=
+   "Log in to view your certificates.";
+
   renderStatistics();
  }
+}
+
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+ const user=session?.user||null;
+ Promise.resolve().then(()=>handleSupabaseAuthState(user));
 });
 
 renderLessons();
